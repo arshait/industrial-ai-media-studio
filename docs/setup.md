@@ -9,8 +9,12 @@ Windows, PowerShell. Nothing here creates a cloud resource.
 | Python 3.12 (uv installs it) | everything | 3.12.10 |
 | [uv](https://docs.astral.sh/uv/getting-started/installation/) | the environment | 0.12.17 |
 | git | version control | installed |
-| AWS CLI | copying from the bucket (HW1, HW2 Q2–Q3) | installed |
-| [Nebius CLI](https://docs.nebius.com/cli/install) | Jobs, Endpoints, cleanup | **not installed** |
+| AWS CLI | copying from the bucket (HW1, HW2 Q2–Q3) | Windows: installed; WSL: 2.43.6 |
+| [Nebius CLI](https://docs.nebius.com/cli/install) | Jobs, Endpoints, cleanup | WSL Ubuntu 24.04: 0.12.317 (no Windows build exists) |
+
+The GPU parts run in WSL Ubuntu, with their own environment `.venv-linux` (git-ignored) in this same folder:
+see [nebius-activation.md](nebius-activation.md). This page covers the Windows side, which is enough for the offline
+work and for HW2 Q4–Q6.
 
 ## Steps
 

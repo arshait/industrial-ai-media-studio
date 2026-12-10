@@ -6,7 +6,8 @@
 #
 #   powershell -ExecutionPolicy Bypass -File scripts\run-hw1.ps1 -Live -PricePerHour <USD/h now>
 #
-# Live also needs IAMS_ALLOW_LIVE=1 and BUCKET in .env, and the typed confirmation.
+# Live also needs IAMS_ALLOW_LIVE=1 and BUCKET in .env, the typed confirmation, and the nebius CLI,
+# which on Windows exists only in WSL: run the live step there (docs/execution-guide.md, section B).
 
 param(
     [switch]$Live,

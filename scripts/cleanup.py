@@ -35,8 +35,8 @@ def main() -> int:
     args = parser.parse_args()
 
     if shutil.which("nebius") is None:
-        print("The nebius CLI is not installed: nothing can be listed. Check the console instead "
-              "(docs/cleanup.md). Nothing was created by this project without it.")
+        print("The nebius CLI isn't on PATH here: nothing can be listed. On this PC it is in WSL Ubuntu: run "
+              ".venv-linux/bin/python scripts/cleanup.py there, or check the console (docs/cleanup.md).")
         return 2
 
     endpoints = gpu_utils.agent_endpoint_states()

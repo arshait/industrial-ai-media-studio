@@ -15,7 +15,8 @@ Built for [Production AI Agents for Generative Media 2026](https://github.com/Da
 | Homework 1 (GPU media worker) | Q1 ready; Q2–Q7 pending the run. Code ready, offline-tested |
 | Homework 2 (media agent) | Q1–Q6 pending the runs. Official notebooks prepared, offline-tested |
 | Industrial media agent | MOCK simulation runs; live pending |
-| Offline tests | [docs/offline-test-report.md](docs/offline-test-report.md) |
+| Offline tests | 84 passed (Windows and WSL Ubuntu): [docs/offline-test-report.md](docs/offline-test-report.md) |
+| Nebius CLI | 0.12.317 in WSL Ubuntu 24.04 (no Windows build exists); profile not created yet |
 
 ## How it fits together
 

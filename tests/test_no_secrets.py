@@ -5,7 +5,6 @@ import subprocess
 
 from conftest import ROOT
 
-SKIP_DIRS = {".venv", ".git", "__pycache__", ".pytest_cache", ".ipynb_checkpoints"}
 BINARY = {".png", ".webp", ".mp4", ".jpg", ".jpeg", ".gif", ".pyc"}
 SECRET_PATTERNS = {
     "private key": re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
@@ -18,8 +17,12 @@ SECRET_PATTERNS = {
 
 
 def project_files():
-    for path in ROOT.rglob("*"):
-        if path.is_file() and not SKIP_DIRS & set(path.relative_to(ROOT).parts) and path.suffix not in BINARY:
+    """Every file git would publish: tracked, plus untracked files that aren't ignored."""
+    listed = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
+                            cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    for rel in filter(None, listed.split("\0")):
+        path = ROOT / rel
+        if path.is_file() and path.suffix not in BINARY:
             yield path
 
 
@@ -37,7 +40,7 @@ def test_env_files_are_ignored_and_example_is_not():
     def ignored(rel):
         return subprocess.run(["git", "check-ignore", "-q", rel], cwd=ROOT).returncode == 0
 
-    for rel in [".env", "homework-02/.env", ".venv/x", "notebooks/.ipynb_checkpoints/x", "key.pem",
+    for rel in [".env", "homework-02/.env", ".venv/x", ".venv-linux/x", "notebooks/.ipynb_checkpoints/x", "key.pem",
                 "service-account.json", "model.safetensors"]:
         assert ignored(rel), rel
     assert not ignored(".env.example")

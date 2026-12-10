@@ -18,7 +18,7 @@ The tests check that the code paths behave as intended; they say nothing about t
 | `test_hw2_judge.py` | 6 | Judge output parsing (`Review`), the Q4/Q5 cells, the Q6 `Card(max_batches=1)` loop: second batch and video without PASS refused |
 | `test_industrial_agent.py` | 8 | Briefs, MOCK simulation (retry then select), batch cap even when the agent keeps asking, gate rules, prompt cap `ModelRetry`, cleanup in `finally` |
 | `test_official_invariants.py` | 18 | Course copies byte-identical to the course repo (SHA-256); built notebooks up to date and output-free; every other official cell unchanged; Leo `IDEA` verbatim; spot H100, Sana, 832×480, seed 7, `MAX_OPTIONS = 4`, "Write 6…", `MODEL_NAME` |
-| `test_no_secrets.py` | 3 | No key/token patterns in project files; `.env`, keys, `.venv`, checkpoints, weights git-ignored; `.env.example` placeholders only |
+| `test_no_secrets.py` | 3 | No key/token patterns in any file git would publish; `.env`, keys, `.venv`, checkpoints, weights git-ignored; `.env.example` placeholders only |
 | `test_recording_callback.py` | 1 | `RecordingCallback` prints exactly what the official `NamedCallback` prints, and counts the calls |
 
 The scripted test flows deliberately don't reproduce the homework's expected path (for example, the MOCK agents don't
@@ -32,7 +32,15 @@ make the number of calls a real run would), so the tests can't leak or suggest a
 - All five notebooks pass `nbformat.validate`.
 - `run_hw1.py` offline prints the exact `nebius ai job create` command and writes only a temp request preview.
 - `run_agent.py` MOCK simulation: 2 batches, 6 MOCK images in a temp folder, GPU $0, output labelled MOCK.
-- `scripts\cleanup.ps1` reports that the Nebius CLI is missing and stops; `run-hw1.ps1 -Live` without a price stops.
+- On Windows, `scripts\cleanup.ps1` reports that the Nebius CLI isn't on PATH and stops; `run-hw1.ps1 -Live` without
+  a price stops.
+
+## Linux (WSL Ubuntu 24.04), 2026-12-10
+
+The same suite in `.venv-linux` (Python 3.12, same `uv.lock`), with the Nebius CLI 0.12.317 and AWS CLI on PATH:
+83 passed and 1 failed on the first run. The failure was the secrets test scanning the new `.venv-linux` packages; it
+now scans exactly the files git would publish (`git ls-files --cached --others --exclude-standard`), and passes on
+both systems. Windows: 84 passed after the change.
 - Official course repository: `git status` clean at `67c1929`.
 
 ## Not covered offline
