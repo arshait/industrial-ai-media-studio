@@ -1,0 +1,63 @@
+{
+  "idea": "Professional marketing images of a fictional industrial Ethernet switch, the same product design in ten environments and visual styles.",
+  "disclaimer": "The switch is fictional. The images show no real product, brand, certification or verified technical specification.",
+  "model": "Efficient-Large-Model/Sana_1600M_1024px_diffusers",
+  "width": 1024,
+  "height": 1024,
+  "seed": 7,
+  "seed_policy": "same seed for every prompt, so only the scene changes between images",
+  "product": "a compact fictional industrial Ethernet switch: a rugged matte graphite-grey ribbed aluminium housing for DIN-rail mounting, one row of eight RJ45 ports on the front, two SFP fibre slots at the right end, a short row of small green status LEDs above the ports, and a single bright safety-orange accent stripe along the top edge, unbranded and unlabelled",
+  "negative_prompt": "logo, brand name, readable text, letters, watermark, signature, people, person, face, hands, blurry, deformed",
+  "prompts": [
+    {
+      "id": "01-hero",
+      "style": "Premium industrial product hero image",
+      "prompt": "Premium product hero shot of {product}, three-quarter front view on a polished dark steel plinth, dramatic rim lighting, soft reflections, shallow depth of field, ultra-detailed commercial advertising photography"
+    },
+    {
+      "id": "02-white-studio",
+      "style": "Clean white studio product photography",
+      "prompt": "Clean e-commerce studio photograph of {product}, centred on a seamless pure white background, soft diffuse lighting, gentle contact shadow, crisp focus on the ports and LEDs, high-key product photography"
+    },
+    {
+      "id": "03-dark-cinematic",
+      "style": "Dark cinematic industrial product photography",
+      "prompt": "Dark cinematic photograph of {product} on a black surface, low-key lighting, a single hard spotlight from above, thin haze in the air, glowing green status LEDs, moody high-contrast industrial advertising"
+    },
+    {
+      "id": "04-control-cabinet",
+      "style": "Industrial automation control cabinet",
+      "prompt": "{product} mounted on a DIN rail inside an open industrial automation control cabinet, neatly routed blue and grey network cables plugged into its ports, terminal blocks and grey modules around it, bright even cabinet lighting, realistic engineering photography"
+    },
+    {
+      "id": "05-smart-factory",
+      "style": "Smart manufacturing factory environment",
+      "prompt": "{product} in the foreground on a machine housing in a modern smart manufacturing factory, robotic arms and a conveyor line softly blurred in the background, clean bright industrial lighting, realistic wide-angle advertising photograph"
+    },
+    {
+      "id": "06-network-infrastructure",
+      "style": "Industrial network infrastructure",
+      "prompt": "{product} as the central node of an industrial network installation, several network cables fanning out from its ports to equipment racks, cable trays overhead, cool white technical lighting, detailed infrastructure photography"
+    },
+    {
+      "id": "07-blue-futuristic",
+      "style": "Blue futuristic technology background",
+      "prompt": "{product} floating above a reflective surface in front of a deep blue futuristic technology background with glowing abstract light lines and soft bokeh, cinematic tech advertising render"
+    },
+    {
+      "id": "08-rugged-environment",
+      "style": "Rugged industrial environment",
+      "prompt": "{product} mounted on a weathered steel frame in a rugged outdoor industrial site, dust in the air, light rain droplets beading on the housing, overcast dramatic sky, gritty realistic photograph showing durability"
+    },
+    {
+      "id": "09-minimal-catalogue",
+      "style": "Minimalist product catalogue image",
+      "prompt": "Minimalist catalogue image of {product}, straight front orthographic view, light grey background, flat even lighting, lots of empty space around the product, simple clean technical catalogue style"
+    },
+    {
+      "id": "10-trade-exhibition",
+      "style": "Industrial trade exhibition advertisement",
+      "prompt": "{product} displayed on an illuminated pedestal at an industrial trade exhibition booth, large blank light panels behind it, blurred exhibition hall in the background, spotlights, polished event advertising photograph"
+    }
+  ]
+}

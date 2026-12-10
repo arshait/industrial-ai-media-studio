@@ -1,0 +1,33 @@
+[project]
+name = "industrial-ai-media-studio"
+version = "0.1.0"
+description = "From Industrial Product Specifications to AI-Generated Marketing Assets (DataTalks.Club Production AI Agents for Generative Media 2026)"
+readme = "README.md"
+# Same range as the official course repository (pyproject.toml)
+requires-python = ">=3.12,<3.14"
+# Versions follow the official course uv.lock (commit 67c1929, 2026-12-07).
+# No GPU packages: Sana runs inside the course worker image on Nebius, never on this laptop.
+dependencies = [
+    "python-dotenv>=1.2.4",
+    "requests>=2.31,<3",
+    "pillow>=13,<15",
+    "pydantic>=2.7,<3",
+    # Pinned to the course lock so the agent framework behaves as in the lessons
+    "pydantic-ai-slim[openai]==2.71.0",
+    "openai==3.57.0",
+    "nebius-serverless==0.2.1",
+]
+
+[project.optional-dependencies]
+notebooks = ["jupyterlab>=4.4,<5", "ipykernel>=6.29,<8", "matplotlib>=3.9,<4"]
+dev = ["pytest>=8.0,<9", "pytest-asyncio>=0.23", "nbformat>=5.10"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+asyncio_mode = "auto"
+markers = ["live: needs credentials and costs money; never runs by default"]
+addopts = "-m 'not live'"

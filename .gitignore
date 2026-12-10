@@ -1,0 +1,63 @@
+# --- Secrets: never commit ----------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials
+credentials.json
+*credentials*.json
+service-account*.json
+*-sa-key*.json
+authorized_key*.json
+.nebius/
+.aws/
+
+# --- Python / virtual environments ----------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Jupyter ----------------------------------------------------------------------------------
+.ipynb_checkpoints/
+.virtual_documents/
+
+# --- Local scratch, logs and caches ---------------------------------------------------------
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+.cache/
+.hf_cache/
+huggingface/
+
+# --- Large model weights (they live on the GPU worker, never here) --------------------------
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.gguf
+*.onnx
+
+# --- Job request files the runners write next to outputs (no secrets, but regenerated) -----
+**/request.json
+
+# --- OS / editors -----------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
