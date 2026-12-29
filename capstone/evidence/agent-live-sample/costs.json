@@ -1,0 +1,29 @@
+{
+  "run_id": "agent-20261229-123240",
+  "how": "Calculated from Job times and token counts. Not read from an invoice.",
+  "gpu": {
+    "price_per_hour_usd": 2.138,
+    "price_source": "Nebius public spot-price API, H100 in eu-north1, read just before the run",
+    "seconds": 621.867,
+    "usd": 0.3693,
+    "budget_usd": 1.25
+  },
+  "agent_model": {
+    "models_that_answered": [
+      "zai-org/GLM-5.3-Flash"
+    ],
+    "requests": 22,
+    "tool_calls": 21,
+    "input_tokens": 40942,
+    "of_which_cached": 5120,
+    "output_tokens": 1828,
+    "usd_per_million_input": 0.15,
+    "usd_per_million_output": 0.5,
+    "price_source": "Token Factory public price list, read on 29 Dec 2026",
+    "usd": 0.0071,
+    "note": "All input tokens are counted at the full input price, so this is an upper estimate."
+  },
+  "judge_usd": 0.0,
+  "total_usd": 0.3764,
+  "approved_total_usd": 1.61
+}

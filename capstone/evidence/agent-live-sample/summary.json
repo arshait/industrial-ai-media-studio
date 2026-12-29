@@ -1,0 +1,66 @@
+{
+  "records": 3,
+  "finished": 3,
+  "accepted": 0,
+  "success_rate": 1.0,
+  "p95_asset_s": 4.046,
+  "median_asset_s": 2.067,
+  "gpu_usd": 0.3693,
+  "judge_usd": 0.0,
+  "total_usd": 0.3693,
+  "cost_per_accepted_usd": null,
+  "slo": {
+    "success_rate_min": 0.95,
+    "p95_asset_s_max": 8.0,
+    "success_met": true,
+    "p95_met": true,
+    "met": true
+  },
+  "status": "ACTUAL-agent-media-pending-judge",
+  "run_id": "agent-20261229-123240",
+  "jobs": [
+    {
+      "job_id": "aijob-e00e4gyrd8aht1m35k",
+      "record_ids": [
+        "r001",
+        "r002",
+        "r003"
+      ],
+      "purpose": "generate",
+      "status": "COMPLETED",
+      "stage": "image",
+      "submitted_at": "2026-12-29T12:33:03.076418+00:00",
+      "seconds": 392.034
+    },
+    {
+      "job_id": "aijob-e00g75arbkgytm2znz",
+      "record_ids": [
+        "r001",
+        "r002",
+        "r003"
+      ],
+      "purpose": "generate",
+      "status": "COMPLETED",
+      "stage": "audio",
+      "submitted_at": "2026-12-29T12:40:28.153714+00:00",
+      "seconds": 229.833
+    }
+  ],
+  "regenerated": [],
+  "traces": "traces.jsonl",
+  "price_per_hour_usd": 2.138,
+  "gpu_seconds": 621.867,
+  "driver": "PydanticAI agent tools",
+  "agent_models": [
+    "zai-org/GLM-5.3-Flash",
+    "nvidia/Nemotron-3.5-Super-VL"
+  ],
+  "agent_usage": {
+    "requests": 22,
+    "tool_calls": 21,
+    "input_tokens": 40942,
+    "output_tokens": 1828
+  },
+  "agent_output": "The campaign batch is complete. All records (r001, r002, r003) now have a finished product still and spoken teaser, and no records remain missing.\n\n**Job IDs used in this run:**\n1. `aijob-e00e4gyrd8aht1m35k` \u2014 completed the image stage, but stopped early before any records finished (audio stage did not run).\n2. `aijob-e00g75arbkgytm2znz` \u2014 completed successfully and finished the remaining work (audio stage) for all three records.\n\nFinal verification: `missing` list is empty and there are no active Jobs.",
+  "note": "Agent model tokens are counted but not priced. Image verdicts are pending."
+}

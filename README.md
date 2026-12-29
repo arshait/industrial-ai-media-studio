@@ -13,7 +13,7 @@ Built for [Production AI Agents for Generative Media 2026](https://github.com/Da
 
 | Part | State |
 |---|---|
-| Capstone (Standard) | Live 100-record run, resume proof, golden labels, judge comparison, regression gate and cost report |
+| Capstone (Standard) | Live 100-record run, separate 3-record run driven by the agent, resume proof, golden labels, judge comparison, regression gate and cost report |
 | Homework folders | Earlier course work. Capstone review uses the capstone README and `capstone/evidence/` |
 | Offline tests | Run `scripts\test-offline.ps1`. MOCK results are not submission evidence |
 

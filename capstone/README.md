@@ -40,13 +40,13 @@ The image Job writes `image.png` and `image.json`. The audio Job then writes `au
 The agent has two ways to run:
 
 - **Offline simulation**, `--simulate`: a scripted model and a MOCK backend.
-- **Live**, `--live --stage agent`: a Token Factory model calls the same four tools, and they start real Nebius Jobs. This path was added after the published run. **It is tested offline only. No paid agent run has been made yet.** The tests use the real tools, the real `LiveBackend` and the real command line, with a fake cloud and a scripted model.
+- **Live**, `--live --stage agent`: a Token Factory model calls the same four tools, and they start real Nebius Jobs. This path was added after the published 100-record run. It has made one paid run, of 3 records; see [Live agent run](#live-agent-run-3-records). The offline tests use the real tools, the real `LiveBackend` and the real command line, with a fake cloud and a scripted model.
 
 In a live agent run the model chooses which tool to call. The code decides what a call may do:
 
 - It starts the image Job first, and the audio Job once those images exist.
 - It sends only unfinished records to a Job, and refuses a second Job while one is active.
-- Before each submit it adds the GPU cost so far to the cost of a full 20-minute Job. If the sum is over the budget, the run stops. The budget is $2.00, or $1.00 with `--sample`, and it covers every process that continues the same run.
+- Before each submit it adds the GPU cost so far to the cost of a full 20-minute Job. If the sum is over the budget, the run stops. The default budget is $2.00, or $1.00 with `--sample`, and it covers every process that continues the same run.
 - It limits a run to 6 Jobs. Each process may make 60 status checks, 80 model requests, 80 tool calls and use 400,000 tokens.
 - On an error, a limit, Ctrl+C or a closed terminal it cancels the Jobs that are still running.
 - The agent cannot end the run as complete while records are missing. The command also checks this itself, and compares the fingerprints of finished files.
@@ -95,6 +95,31 @@ GPU cost is Job seconds times the hourly spot price: 1,683.676 × 1.211 / 3600. 
 Judge cost is 149,190 input and 77,405 output tokens at $0.30 and $0.90 per million, the Token Factory prices read on 23 Dec 2026.
 
 "Judge-accepted" means the image judge and the audio check both said `PASS`. No person has accepted these six pairs, and the owner labelled the image of one of them, `r004`, `RETRY`.
+
+## Live agent run, 3 records
+
+On 29 Dec 2026 the agent itself drove a separate live run, `agent-20261229-123240`, with the 3 sample records. The model chose every tool call. The run finished on the first attempt, in about 12 minutes, with no retry and no change by hand while it ran.
+
+| Item | Value |
+| --- | --- |
+| Model that answered | `zai-org/GLM-5.3-Flash`, all 22 replies; the fallback model was not used |
+| Tool calls | 21: `missing_records` 3, `submit_media_job` 2, `check_media_job` 16 |
+| Image Job | `aijob-e00e4gyrd8aht1m35k`, completed, 392.034 s |
+| Audio Job | `aijob-e00g75arbkgytm2znz`, completed, 229.833 s |
+| Finished pairs | 3 / 3; all 3 clips pass the audio format check |
+| GPU cost | $0.3693, H100 spot at $2.138 per hour, with a GPU budget of $1.25 |
+| Model tokens | 40,942 input and 1,828 output, about $0.0071 |
+| Total cost | about $0.3764 |
+
+This shows that the agent can find missing records, start the image Job and then the audio Job, get each Job ID back without waiting for the Job, and check until both end. The images were not written again after the image Job.
+
+What it does not show:
+
+- **Resume by the agent:** no Job stopped early, so the agent did not need to resume. That path is tested offline only. The live interrupt and resume above was done by the batch code.
+- **A larger batch:** the agent has not driven 100 records.
+- **Image quality:** no person has labelled these 3 images, and the image judge did not run. They are not part of the golden set or the regression gate.
+
+The assistant that started the command entered the typed confirmation through a script, after the project owner approved the cost. A small script outside this repository saved the agent's messages; `run.py` itself was unchanged. The evidence is in [`evidence/agent-live-sample/`](evidence/agent-live-sample/).
 
 ## Evaluation
 
@@ -231,7 +256,7 @@ To let the agent drive the Jobs instead, use the agent stage. Continue an unfini
 .venv-linux/bin/python capstone/run.py --live --stage agent --run-id agent-<date>-<time> --price-per-hour <USD/h>
 ```
 
-Agent runs get their own `agent-...` ID and folders, and the command refuses any other run ID, so it cannot change the published run. `--budget-usd` sets a lower GPU budget.
+Agent runs get their own `agent-...` ID and folders, and the command refuses any other run ID, so it cannot change the published run. `--budget-usd` sets a different GPU budget, up to $2.00.
 
 If the process is killed outright, or the computer sleeps or loses its connection, it cannot cancel a running Job. The 20-minute Job timeout is then the limit. A killed process also leaves `runs/<run-id>/agent.lock`; delete that file before you continue the run.
 

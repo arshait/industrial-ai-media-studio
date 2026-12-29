@@ -1,0 +1,519 @@
+{
+  "run_id": "agent-20261229-123240",
+  "prompt": "Produce the campaign batch.",
+  "steps": [
+    {
+      "step": 1,
+      "answered_at": "2026-12-29T12:32:48.389450Z",
+      "model": "zai-org/GLM-5.3-Flash",
+      "input_tokens": 533,
+      "output_tokens": 153,
+      "text": "I'll start by checking which records still need media and whether a Job is already running.",
+      "tool_calls": [
+        {
+          "tool": "missing_records",
+          "args": {},
+          "outcome": "success",
+          "returned_at": "2026-12-29T12:32:49.585400Z",
+          "result": {
+            "missing": [
+              "r001",
+              "r002",
+              "r003"
+            ],
+            "active_jobs": []
+          }
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "answered_at": "2026-12-29T12:32:52.133755Z",
+      "model": "zai-org/GLM-5.3-Flash",
+      "input_tokens": 707,
+      "output_tokens": 244,
+      "text": "Three records (r001, r002, r003) still need a finished image and audio pair, and no Job is active. I'll submit a new media Job for the unfinished records.",
+      "tool_calls": [
+        {
+          "tool": "submit_media_job",
+          "args": {},
+          "outcome": "success",
+          "returned_at": "2026-12-29T12:33:03.086602Z",
+          "result": {
+            "job_id": "aijob-e00e4gyrd8aht1m35k",
+            "stage": "image",
+            "record_ids": [
+              "r001",
+              "r002",
+              "r003"
+            ],
+            "status": "submitted"
+          }
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "answered_at": "2026-12-29T12:33:04.849025Z",
+      "model": "zai-org/GLM-5.3-Flash",
+      "input_tokens": 996,
+      "output_tokens": 130,
+      "text": "The Job was submitted with ID `aijob-e00e4gyrd8aht1m35k`, currently in the image stage for all three records. Now I'll check its status.",
+      "tool_calls": [
+        {
+          "tool": "check_media_job",
+          "args": {
+            "job_id": "aijob-e00e4gyrd8aht1m35k"
+          },
+          "outcome": "success",
+          "returned_at": "2026-12-29T12:33:07.428158Z",
+          "result": {
+            "job_id": "aijob-e00e4gyrd8aht1m35k",
+            "status": "PROVISIONING",
+            "active": true,
+            "missing_count": 3
+          }
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "answered_at": "2026-12-29T12:33:08.595972Z",
+      "model": "zai-org/GLM-5.3-Flash",
+      "input_tokens": 1165,
+      "output_tokens": 56,
+      "text": "The Job is still provisioning. I'll check again.",
+      "tool_calls": [
+        {
+          "tool": "check_media_job",
+          "args": {
+            "job_id": "aijob-e00e4gyrd8aht1m35k"
+          },
+          "outcome": "success",
+          "returned_at": "2026-12-29T12:33:55.020247Z",
+          "result": {
+            "job_id": "aijob-e00e4gyrd8aht1m35k",
+            "status": "PROVISIONING",
+            "active": true,
+            "missing_count": 3
+          }
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "answered_at": "2026-12-29T12:33:56.026746Z",
+      "model": "zai-org/GLM-5.3-Flash",
+      "input_tokens": 1260,
+      "output_tokens": 40,
+      "text": "Still provisioning — checking again.",
+      "tool_calls": [
+        {
+          "tool": "check_media_job",
+          "args": {
+            "job_id": "aijob-e00e4gyrd8aht1m35k"
+          },
+          "outcome": "success",
+          "returned_at": "2026-12-29T12:34:40.841152Z",
+          "result": {
+            "job_id": "aijob-e00e4gyrd8aht1m35k",
+            "status": "IMAGE_PULLING",
+            "active": true,
+            "missing_count": 3
+          }
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "answered_at": "2026-12-29T12:34:41.951313Z",
+      "model": "zai-org/GLM-5.3-Flash",
+      "input_tokens": 1339,
+      "output_tokens": 57,
+      "text": "The Job has moved to the image-pulling stage. Checking again.",
+      "tool_calls": [
+        {
+          "tool": "check_media_job",
+          "args": {
+            "job_id": "aijob-e00e4gyrd8aht1m35k"
+          },
+          "outcome": "success",
+          "returned_at": "2026-12-29T12:35:27.976917Z",
+          "result": {
+            "job_id": "aijob-e00e4gyrd8aht1m35k",
+            "status": "IMAGE_PULLING",
+            "active": true,
+            "missing_count": 3
+          }
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "answered_at": "2026-12-29T12:35:28.976033Z",
+      "model": "zai-org/GLM-5.3-Flash",
+      "input_tokens": 1435,
+      "output_tokens": 42,
+      "text": "Still pulling images — checking again.",
+      "tool_calls": [
+        {
+          "tool": "check_media_job",
+          "args": {
+            "job_id": "aijob-e00e4gyrd8aht1m35k"
+          },
+          "outcome": "success",
+          "returned_at": "2026-12-29T12:36:13.909975Z",
+          "result": {
+            "job_id": "aijob-e00e4gyrd8aht1m35k",
+            "status": "IMAGE_PULLING",
+            "active": true,
+            "missing_count": 3
+          }
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "answered_at": "2026-12-29T12:36:14.989160Z",
+      "model": "zai-org/GLM-5.3-Flash",
+      "input_tokens": 1516,
+      "output_tokens": 42,
+      "text": "Still in progress — checking again.",
+      "tool_calls": [
+        {
+          "tool": "check_media_job",
+          "args": {
+            "job_id": "aijob-e00e4gyrd8aht1m35k"
+          },
+          "outcome": "success",
+          "returned_at": "2026-12-29T12:37:01.351743Z",
+          "result": {
+            "job_id": "aijob-e00e4gyrd8aht1m35k",
+            "status": "RUNNING",
+            "active": true,
+            "missing_count": 3
+          }
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "answered_at": "2026-12-29T12:37:02.417255Z",
+      "model": "zai-org/GLM-5.3-Flash",
+      "input_tokens": 1596,
+      "output_tokens": 50,
+      "text": "The Job is now running. Continuing to monitor.",
+      "tool_calls": [
+        {
+          "tool": "check_media_job",
+          "args": {
+            "job_id": "aijob-e00e4gyrd8aht1m35k"
+          },
+          "outcome": "success",
+          "returned_at": "2026-12-29T12:37:47.165389Z",
+          "result": {
+            "job_id": "aijob-e00e4gyrd8aht1m35k",
+            "status": "RUNNING",
+            "active": true,
+            "missing_count": 3
+          }
+        }
+      ]
+    },
+    {
+      "step": 10,
+      "answered_at": "2026-12-29T12:37:48.136644Z",
+      "model": "zai-org/GLM-5.3-Flash",
+      "input_tokens": 1684,
+      "output_tokens": 28,
+      "text": "",
+      "tool_calls": [
+        {
+          "tool": "check_media_job",
+          "args": {
+            "job_id": "aijob-e00e4gyrd8aht1m35k"
+          },
+          "outcome": "success",
+          "returned_at": "2026-12-29T12:38:34.151645Z",
+          "result": {
+            "job_id": "aijob-e00e4gyrd8aht1m35k",
+            "status": "RUNNING",
+            "active": true,
+            "missing_count": 3
+          }
+        }
+      ]
+    },
+    {
+      "step": 11,
+      "answered_at": "2026-12-29T12:38:35.136912Z",
+      "model": "zai-org/GLM-5.3-Flash",
+      "input_tokens": 1750,
+      "output_tokens": 34,
+      "text": "",
+      "tool_calls": [
+        {
+          "tool": "check_media_job",
+          "args": {
+            "job_id": "aijob-e00e4gyrd8aht1m35k"
+          },
+          "outcome": "success",
+          "returned_at": "2026-12-29T12:39:20.144243Z",
+          "result": {
+            "job_id": "aijob-e00e4gyrd8aht1m35k",
+            "status": "RUNNING",
+            "active": true,
+            "missing_count": 3
+          }
+        }
+      ]
+    },
+    {
+      "step": 12,
+      "answered_at": "2026-12-29T12:39:21.291958Z",
+      "model": "zai-org/GLM-5.3-Flash",
+      "input_tokens": 1822,
+      "output_tokens": 28,
+      "text": "",
+      "tool_calls": [
+        {
+          "tool": "check_media_job",
+          "args": {
+            "job_id": "aijob-e00e4gyrd8aht1m35k"
+          },
+          "outcome": "success",
+          "returned_at": "2026-12-29T12:40:09.556619Z",
+          "result": {
+            "job_id": "aijob-e00e4gyrd8aht1m35k",
+            "status": "COMPLETED",
+            "active": false,
+            "missing_count": 3
+          }
+        }
+      ]
+    },
+    {
+      "step": 13,
+      "answered_at": "2026-12-29T12:40:12.178744Z",
+      "model": "zai-org/GLM-5.3-Flash",
+      "input_tokens": 1888,
+      "output_tokens": 273,
+      "text": "The Job has stopped with status COMPLETED, but missing_count is still 3. Per the workflow, I'll call missing_records again to verify what still needs media.",
+      "tool_calls": [
+        {
+          "tool": "missing_records",
+          "args": {},
+          "outcome": "success",
+          "returned_at": "2026-12-29T12:40:15.113655Z",
+          "result": {
+            "missing": [
+              "r001",
+              "r002",
+              "r003"
+            ],
+            "active_jobs": []
+          }
+        }
+      ]
+    },
+    {
+      "step": 14,
+      "answered_at": "2026-12-29T12:40:16.602889Z",
+      "model": "zai-org/GLM-5.3-Flash",
+      "input_tokens": 2182,
+      "output_tokens": 120,
+      "text": "All three records are still missing and no Job is active. Since the previous Job ended as COMPLETED (not FAILED/ERROR/CANCELLED), I'll submit a fresh Job per step 3.",
+      "tool_calls": [
+        {
+          "tool": "submit_media_job",
+          "args": {},
+          "outcome": "success",
+          "returned_at": "2026-12-29T12:40:28.163222Z",
+          "result": {
+            "job_id": "aijob-e00g75arbkgytm2znz",
+            "stage": "audio",
+            "record_ids": [
+              "r001",
+              "r002",
+              "r003"
+            ],
+            "status": "submitted"
+          }
+        }
+      ]
+    },
+    {
+      "step": 15,
+      "answered_at": "2026-12-29T12:40:29.701068Z",
+      "model": "zai-org/GLM-5.3-Flash",
+      "input_tokens": 2345,
+      "output_tokens": 99,
+      "text": "New Job `aijob-e00g75arbkgytm2znz` submitted — it has picked up the audio stage for all three records. Checking its status.",
+      "tool_calls": [
+        {
+          "tool": "check_media_job",
+          "args": {
+            "job_id": "aijob-e00g75arbkgytm2znz"
+          },
+          "outcome": "success",
+          "returned_at": "2026-12-29T12:40:32.659319Z",
+          "result": {
+            "job_id": "aijob-e00g75arbkgytm2znz",
+            "status": "PROVISIONING",
+            "active": true,
+            "missing_count": 3
+          }
+        }
+      ]
+    },
+    {
+      "step": 16,
+      "answered_at": "2026-12-29T12:40:33.557606Z",
+      "model": "zai-org/GLM-5.3-Flash",
+      "input_tokens": 2481,
+      "output_tokens": 26,
+      "text": "",
+      "tool_calls": [
+        {
+          "tool": "check_media_job",
+          "args": {
+            "job_id": "aijob-e00g75arbkgytm2znz"
+          },
+          "outcome": "success",
+          "returned_at": "2026-12-29T12:41:19.383463Z",
+          "result": {
+            "job_id": "aijob-e00g75arbkgytm2znz",
+            "status": "PROVISIONING",
+            "active": true,
+            "missing_count": 3
+          }
+        }
+      ]
+    },
+    {
+      "step": 17,
+      "answered_at": "2026-12-29T12:41:20.598035Z",
+      "model": "zai-org/GLM-5.3-Flash",
+      "input_tokens": 2544,
+      "output_tokens": 26,
+      "text": "",
+      "tool_calls": [
+        {
+          "tool": "check_media_job",
+          "args": {
+            "job_id": "aijob-e00g75arbkgytm2znz"
+          },
+          "outcome": "success",
+          "returned_at": "2026-12-29T12:42:06.010126Z",
+          "result": {
+            "job_id": "aijob-e00g75arbkgytm2znz",
+            "status": "STARTING",
+            "active": true,
+            "missing_count": 3
+          }
+        }
+      ]
+    },
+    {
+      "step": 18,
+      "answered_at": "2026-12-29T12:42:07.182150Z",
+      "model": "zai-org/GLM-5.3-Flash",
+      "input_tokens": 2606,
+      "output_tokens": 26,
+      "text": "",
+      "tool_calls": [
+        {
+          "tool": "check_media_job",
+          "args": {
+            "job_id": "aijob-e00g75arbkgytm2znz"
+          },
+          "outcome": "success",
+          "returned_at": "2026-12-29T12:42:53.857880Z",
+          "result": {
+            "job_id": "aijob-e00g75arbkgytm2znz",
+            "status": "IMAGE_PULLING",
+            "active": true,
+            "missing_count": 3
+          }
+        }
+      ]
+    },
+    {
+      "step": 19,
+      "answered_at": "2026-12-29T12:42:56.978070Z",
+      "model": "zai-org/GLM-5.3-Flash",
+      "input_tokens": 2669,
+      "output_tokens": 26,
+      "text": "",
+      "tool_calls": [
+        {
+          "tool": "check_media_job",
+          "args": {
+            "job_id": "aijob-e00g75arbkgytm2znz"
+          },
+          "outcome": "success",
+          "returned_at": "2026-12-29T12:43:43.314926Z",
+          "result": {
+            "job_id": "aijob-e00g75arbkgytm2znz",
+            "status": "IMAGE_PULLING",
+            "active": true,
+            "missing_count": 3
+          }
+        }
+      ]
+    },
+    {
+      "step": 20,
+      "answered_at": "2026-12-29T12:43:45.052627Z",
+      "model": "zai-org/GLM-5.3-Flash",
+      "input_tokens": 2732,
+      "output_tokens": 26,
+      "text": "",
+      "tool_calls": [
+        {
+          "tool": "check_media_job",
+          "args": {
+            "job_id": "aijob-e00g75arbkgytm2znz"
+          },
+          "outcome": "success",
+          "returned_at": "2026-12-29T12:44:31.408041Z",
+          "result": {
+            "job_id": "aijob-e00g75arbkgytm2znz",
+            "status": "COMPLETED",
+            "active": false,
+            "missing_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "step": 21,
+      "answered_at": "2026-12-29T12:44:33.211328Z",
+      "model": "zai-org/GLM-5.3-Flash",
+      "input_tokens": 2794,
+      "output_tokens": 92,
+      "text": "The Job completed with missing_count 0. Let me verify with missing_records that nothing is left.",
+      "tool_calls": [
+        {
+          "tool": "missing_records",
+          "args": {},
+          "outcome": "success",
+          "returned_at": "2026-12-29T12:44:34.863536Z",
+          "result": {
+            "missing": [],
+            "active_jobs": []
+          }
+        }
+      ]
+    },
+    {
+      "step": 22,
+      "answered_at": "2026-12-29T12:44:37.096723Z",
+      "model": "zai-org/GLM-5.3-Flash",
+      "input_tokens": 2898,
+      "output_tokens": 210,
+      "text": "The campaign batch is complete. All records (r001, r002, r003) now have a finished product still and spoken teaser, and no records remain missing.\n\n**Job IDs used in this run:**\n1. `aijob-e00e4gyrd8aht1m35k` — completed the image stage, but stopped early before any records finished (audio stage did not run).\n2. `aijob-e00g75arbkgytm2znz` — completed successfully and finished the remaining work (audio stage) for all three records.\n\nFinal verification: `missing` list is empty and there are no active Jobs.",
+      "tool_calls": []
+    }
+  ]
+}

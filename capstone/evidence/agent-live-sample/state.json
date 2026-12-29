@@ -1,0 +1,46 @@
+{
+  "run_id": "agent-20261229-123240",
+  "record_ids": [
+    "r001",
+    "r002",
+    "r003"
+  ],
+  "jobs": [
+    {
+      "job_id": "aijob-e00e4gyrd8aht1m35k",
+      "record_ids": [
+        "r001",
+        "r002",
+        "r003"
+      ],
+      "purpose": "generate",
+      "status": "COMPLETED",
+      "stage": "image",
+      "submitted_at": "2026-12-29T12:33:03.076418+00:00",
+      "seconds": 392.034
+    },
+    {
+      "job_id": "aijob-e00g75arbkgytm2znz",
+      "record_ids": [
+        "r001",
+        "r002",
+        "r003"
+      ],
+      "purpose": "generate",
+      "status": "COMPLETED",
+      "stage": "audio",
+      "submitted_at": "2026-12-29T12:40:28.153714+00:00",
+      "seconds": 229.833
+    }
+  ],
+  "finished": [
+    "r001",
+    "r002",
+    "r003"
+  ],
+  "interrupted": false,
+  "fingerprints_before_resume": {},
+  "regenerated": [],
+  "budget_usd": 1.25,
+  "price_per_hour": 2.138
+}
