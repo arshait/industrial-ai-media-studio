@@ -1,0 +1,17 @@
+{
+  "golden": 20,
+  "image": {
+    "n": 20,
+    "agreement": 0.95,
+    "matches": 19,
+    "majority_baseline_label": "RETRY",
+    "majority_baseline_agreement": 1.0
+  },
+  "audio": {
+    "n": 20,
+    "agreement": 0.0,
+    "matches": 0,
+    "majority_baseline_label": "RETRY",
+    "majority_baseline_agreement": 1.0
+  }
+}

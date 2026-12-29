@@ -1,0 +1,468 @@
+{
+  "kind": "capstone-audio",
+  "audio_model": "hexgrad/Kokoro-82M",
+  "audio_load_s": 12.852,
+  "latency_s": {
+    "r009": {
+      "image_s": 1.894,
+      "audio_s": 2.582,
+      "asset_s": 4.476
+    },
+    "r010": {
+      "image_s": 1.881,
+      "audio_s": 0.152,
+      "asset_s": 2.033
+    },
+    "r011": {
+      "image_s": 1.881,
+      "audio_s": 0.155,
+      "asset_s": 2.036
+    },
+    "r012": {
+      "image_s": 1.879,
+      "audio_s": 0.154,
+      "asset_s": 2.033
+    },
+    "r013": {
+      "image_s": 1.885,
+      "audio_s": 0.153,
+      "asset_s": 2.038
+    },
+    "r014": {
+      "image_s": 1.881,
+      "audio_s": 0.11,
+      "asset_s": 1.991
+    },
+    "r015": {
+      "image_s": 1.879,
+      "audio_s": 0.146,
+      "asset_s": 2.025
+    },
+    "r016": {
+      "image_s": 1.883,
+      "audio_s": 0.143,
+      "asset_s": 2.026
+    },
+    "r017": {
+      "image_s": 1.885,
+      "audio_s": 0.15,
+      "asset_s": 2.035
+    },
+    "r018": {
+      "image_s": 1.882,
+      "audio_s": 0.098,
+      "asset_s": 1.98
+    },
+    "r019": {
+      "image_s": 1.884,
+      "audio_s": 0.145,
+      "asset_s": 2.029
+    },
+    "r020": {
+      "image_s": 1.888,
+      "audio_s": 0.147,
+      "asset_s": 2.035
+    },
+    "r021": {
+      "image_s": 1.889,
+      "audio_s": 0.151,
+      "asset_s": 2.04
+    },
+    "r022": {
+      "image_s": 1.89,
+      "audio_s": 0.158,
+      "asset_s": 2.048
+    },
+    "r023": {
+      "image_s": 1.888,
+      "audio_s": 0.147,
+      "asset_s": 2.035
+    },
+    "r024": {
+      "image_s": 1.889,
+      "audio_s": 0.144,
+      "asset_s": 2.033
+    },
+    "r025": {
+      "image_s": 1.886,
+      "audio_s": 0.105,
+      "asset_s": 1.991
+    },
+    "r026": {
+      "image_s": 1.882,
+      "audio_s": 0.159,
+      "asset_s": 2.041
+    },
+    "r027": {
+      "image_s": 1.887,
+      "audio_s": 0.094,
+      "asset_s": 1.981
+    },
+    "r028": {
+      "image_s": 1.886,
+      "audio_s": 0.127,
+      "asset_s": 2.013
+    },
+    "r029": {
+      "image_s": 1.882,
+      "audio_s": 0.156,
+      "asset_s": 2.038
+    },
+    "r030": {
+      "image_s": 1.892,
+      "audio_s": 0.094,
+      "asset_s": 1.986
+    },
+    "r031": {
+      "image_s": 1.891,
+      "audio_s": 0.096,
+      "asset_s": 1.987
+    },
+    "r032": {
+      "image_s": 1.891,
+      "audio_s": 0.152,
+      "asset_s": 2.043
+    },
+    "r033": {
+      "image_s": 1.888,
+      "audio_s": 0.144,
+      "asset_s": 2.032
+    },
+    "r034": {
+      "image_s": 1.892,
+      "audio_s": 0.14,
+      "asset_s": 2.032
+    },
+    "r035": {
+      "image_s": 1.883,
+      "audio_s": 0.14,
+      "asset_s": 2.023
+    },
+    "r036": {
+      "image_s": 1.884,
+      "audio_s": 0.153,
+      "asset_s": 2.037
+    },
+    "r037": {
+      "image_s": 1.889,
+      "audio_s": 0.151,
+      "asset_s": 2.04
+    },
+    "r038": {
+      "image_s": 1.873,
+      "audio_s": 0.091,
+      "asset_s": 1.964
+    },
+    "r039": {
+      "image_s": 1.89,
+      "audio_s": 0.148,
+      "asset_s": 2.038
+    },
+    "r040": {
+      "image_s": 1.891,
+      "audio_s": 0.099,
+      "asset_s": 1.99
+    },
+    "r041": {
+      "image_s": 1.874,
+      "audio_s": 0.09,
+      "asset_s": 1.964
+    },
+    "r042": {
+      "image_s": 1.886,
+      "audio_s": 0.094,
+      "asset_s": 1.98
+    },
+    "r043": {
+      "image_s": 1.887,
+      "audio_s": 0.15,
+      "asset_s": 2.037
+    },
+    "r044": {
+      "image_s": 1.89,
+      "audio_s": 0.147,
+      "asset_s": 2.037
+    },
+    "r045": {
+      "image_s": 1.892,
+      "audio_s": 0.111,
+      "asset_s": 2.003
+    },
+    "r046": {
+      "image_s": 1.888,
+      "audio_s": 0.155,
+      "asset_s": 2.043
+    },
+    "r047": {
+      "image_s": 1.883,
+      "audio_s": 0.1,
+      "asset_s": 1.983
+    },
+    "r048": {
+      "image_s": 1.895,
+      "audio_s": 0.09,
+      "asset_s": 1.985
+    },
+    "r049": {
+      "image_s": 1.884,
+      "audio_s": 0.091,
+      "asset_s": 1.975
+    },
+    "r050": {
+      "image_s": 1.883,
+      "audio_s": 0.152,
+      "asset_s": 2.035
+    },
+    "r051": {
+      "image_s": 1.891,
+      "audio_s": 0.146,
+      "asset_s": 2.037
+    },
+    "r052": {
+      "image_s": 1.881,
+      "audio_s": 0.143,
+      "asset_s": 2.024
+    },
+    "r053": {
+      "image_s": 1.893,
+      "audio_s": 0.151,
+      "asset_s": 2.044
+    },
+    "r054": {
+      "image_s": 1.902,
+      "audio_s": 0.152,
+      "asset_s": 2.054
+    },
+    "r055": {
+      "image_s": 1.874,
+      "audio_s": 0.154,
+      "asset_s": 2.028
+    },
+    "r056": {
+      "image_s": 1.886,
+      "audio_s": 0.15,
+      "asset_s": 2.036
+    },
+    "r057": {
+      "image_s": 1.888,
+      "audio_s": 0.094,
+      "asset_s": 1.982
+    },
+    "r058": {
+      "image_s": 1.89,
+      "audio_s": 0.163,
+      "asset_s": 2.053
+    },
+    "r059": {
+      "image_s": 1.895,
+      "audio_s": 0.097,
+      "asset_s": 1.992
+    },
+    "r060": {
+      "image_s": 1.892,
+      "audio_s": 0.156,
+      "asset_s": 2.048
+    },
+    "r061": {
+      "image_s": 1.891,
+      "audio_s": 0.151,
+      "asset_s": 2.042
+    },
+    "r062": {
+      "image_s": 1.89,
+      "audio_s": 0.15,
+      "asset_s": 2.04
+    },
+    "r063": {
+      "image_s": 1.882,
+      "audio_s": 0.154,
+      "asset_s": 2.036
+    },
+    "r064": {
+      "image_s": 1.89,
+      "audio_s": 0.145,
+      "asset_s": 2.035
+    },
+    "r065": {
+      "image_s": 1.892,
+      "audio_s": 0.097,
+      "asset_s": 1.989
+    },
+    "r066": {
+      "image_s": 1.889,
+      "audio_s": 0.095,
+      "asset_s": 1.984
+    },
+    "r067": {
+      "image_s": 1.878,
+      "audio_s": 0.153,
+      "asset_s": 2.031
+    },
+    "r068": {
+      "image_s": 1.89,
+      "audio_s": 0.149,
+      "asset_s": 2.039
+    },
+    "r069": {
+      "image_s": 1.873,
+      "audio_s": 0.159,
+      "asset_s": 2.032
+    },
+    "r070": {
+      "image_s": 1.885,
+      "audio_s": 0.151,
+      "asset_s": 2.036
+    },
+    "r071": {
+      "image_s": 1.892,
+      "audio_s": 0.161,
+      "asset_s": 2.053
+    },
+    "r072": {
+      "image_s": 1.888,
+      "audio_s": 0.09,
+      "asset_s": 1.978
+    },
+    "r073": {
+      "image_s": 1.882,
+      "audio_s": 0.144,
+      "asset_s": 2.026
+    },
+    "r074": {
+      "image_s": 1.893,
+      "audio_s": 0.11,
+      "asset_s": 2.003
+    },
+    "r075": {
+      "image_s": 1.89,
+      "audio_s": 0.113,
+      "asset_s": 2.003
+    },
+    "r076": {
+      "image_s": 1.89,
+      "audio_s": 0.097,
+      "asset_s": 1.987
+    },
+    "r077": {
+      "image_s": 1.891,
+      "audio_s": 0.094,
+      "asset_s": 1.985
+    },
+    "r078": {
+      "image_s": 1.883,
+      "audio_s": 0.097,
+      "asset_s": 1.98
+    },
+    "r079": {
+      "image_s": 1.881,
+      "audio_s": 0.173,
+      "asset_s": 2.054
+    },
+    "r080": {
+      "image_s": 1.874,
+      "audio_s": 0.093,
+      "asset_s": 1.967
+    },
+    "r081": {
+      "image_s": 1.877,
+      "audio_s": 0.086,
+      "asset_s": 1.963
+    },
+    "r082": {
+      "image_s": 1.891,
+      "audio_s": 0.087,
+      "asset_s": 1.978
+    },
+    "r083": {
+      "image_s": 1.889,
+      "audio_s": 0.094,
+      "asset_s": 1.983
+    },
+    "r084": {
+      "image_s": 1.884,
+      "audio_s": 0.135,
+      "asset_s": 2.019
+    },
+    "r085": {
+      "image_s": 1.89,
+      "audio_s": 0.094,
+      "asset_s": 1.984
+    },
+    "r086": {
+      "image_s": 1.888,
+      "audio_s": 0.097,
+      "asset_s": 1.985
+    },
+    "r087": {
+      "image_s": 1.89,
+      "audio_s": 0.093,
+      "asset_s": 1.983
+    },
+    "r088": {
+      "image_s": 1.892,
+      "audio_s": 0.152,
+      "asset_s": 2.044
+    },
+    "r089": {
+      "image_s": 1.882,
+      "audio_s": 0.167,
+      "asset_s": 2.049
+    },
+    "r090": {
+      "image_s": 1.89,
+      "audio_s": 0.095,
+      "asset_s": 1.985
+    },
+    "r091": {
+      "image_s": 1.886,
+      "audio_s": 0.092,
+      "asset_s": 1.978
+    },
+    "r092": {
+      "image_s": 1.89,
+      "audio_s": 0.145,
+      "asset_s": 2.035
+    },
+    "r093": {
+      "image_s": 1.892,
+      "audio_s": 0.139,
+      "asset_s": 2.031
+    },
+    "r094": {
+      "image_s": 1.889,
+      "audio_s": 0.173,
+      "asset_s": 2.062
+    },
+    "r095": {
+      "image_s": 1.888,
+      "audio_s": 0.161,
+      "asset_s": 2.049
+    },
+    "r096": {
+      "image_s": 1.887,
+      "audio_s": 0.151,
+      "asset_s": 2.038
+    },
+    "r097": {
+      "image_s": 1.887,
+      "audio_s": 0.093,
+      "asset_s": 1.98
+    },
+    "r098": {
+      "image_s": 1.88,
+      "audio_s": 0.146,
+      "asset_s": 2.026
+    },
+    "r099": {
+      "image_s": 1.888,
+      "audio_s": 0.155,
+      "asset_s": 2.043
+    },
+    "r100": {
+      "image_s": 1.892,
+      "audio_s": 0.155,
+      "asset_s": 2.047
+    }
+  },
+  "finished_at": "2026-12-26T08:28:52.008965+00:00"
+}

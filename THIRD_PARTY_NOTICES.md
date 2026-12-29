@@ -15,6 +15,8 @@ Files copied unchanged, or adapted, from
 | `homework-02/gpu_tools.ipynb`, `judge_loop.ipynb` | built from the two official notebooks | edited as the homework asks |
 | `iams/costs.py` (`calculate_cost`) | `01-consistent-media-generation-on-serverless-gpus/code/common.py` | function unchanged |
 | `homework-01/hw1_job.py` | adapted from `02-multi-agent-media-workflows/code/job_gen.py` | adapted |
+| `capstone/worker.py` | loads Sana and Kokoro through the worker image's `/app` Module 1 helpers | adapted |
+| `capstone/audio_worker.py` | loads Kokoro through the worker image's `/app` Module 1 helpers | adapted |
 
 Those files are under this license:
 
@@ -50,3 +52,6 @@ official Nebius product), python-dotenv, requests, Pillow, pydantic, JupyterLab,
 The GPU worker image `docker.io/mnrozhkov/santa-worker:v0.1.0` and the Sana model
 (`Efficient-Large-Model/Sana_1600M_1024px_diffusers`) are pulled at run time on the GPU and are under their own
 licenses; check the model card's license before commercial use of the images.
+
+The capstone also pulls the `vllm/vllm-omni:v0.24.0` image and two models at run time: `Tongyi-MAI/Z-Image-Turbo` and
+`hexgrad/Kokoro-82M`. Both model cards listed Apache-2.0 on 29 Dec 2026. The container image is under its own license.

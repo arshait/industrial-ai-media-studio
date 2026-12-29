@@ -1,0 +1,1009 @@
+{
+  "r001": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only one SFP slot is visible; the brief requires two SFP slots to be shown."
+    ]
+  },
+  "r002": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light gray, not graphite as specified in the brief",
+      "Only one SFP slot is clearly visible; the second port on the right appears to be a different port type (likely console), not a second SFP slot"
+    ]
+  },
+  "r003": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light gray instead of graphite (dark gray/black)",
+      "Two SFP slots are not visible; only eight RJ45 ports are shown"
+    ]
+  },
+  "r004": {
+    "image": "PASS",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": []
+  },
+  "r005": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The two required SFP slots are not visible; only eight RJ45 ports are shown.",
+      "The housing appears silver/light gray rather than the specified graphite color.",
+      "The background is too blurred to clearly establish a smart factory floor setting."
+    ]
+  },
+  "r006": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light gray, not graphite as required",
+      "Image shows 16 RJ45 ports (two rows of eight), not eight as specified",
+      "More than two SFP slots are visible (two populated modules plus an empty slot on the right edge)"
+    ]
+  },
+  "r007": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light gray instead of graphite",
+      "Only one SFP slot is visible; brief requires two SFP slots"
+    ]
+  },
+  "r008": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only 6 RJ45 ports are visible; the brief requires 8.",
+      "Only 1 SFP slot is visible; the brief requires 2.",
+      "The setting is a clean indoor/studio environment, not a rugged outdoor site as specified.",
+      "Only 5 green status LEDs are visible; the full LED array for 8 ports plus SFP status is not shown."
+    ]
+  },
+  "r009": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is light grey/silver, not graphite as required",
+      "Only one SFP slot is visible; brief requires two SFP slots",
+      "No orange accent stripe is visible on the device",
+      "Image is out of focus/blurry, reducing catalogue clarity"
+    ]
+  },
+  "r010": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The two SFP slots are not visible in the image; only the eight RJ45 ports are shown.",
+      "The housing appears silver/light gray rather than graphite (dark gray).",
+      "The orange accent stripe is present but barely visible on the left edge."
+    ]
+  },
+  "r011": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The two required SFP slots are not visible in the image. Only eight RJ45 ports are shown."
+    ]
+  },
+  "r012": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light grey, not graphite as required",
+      "Only six RJ45 ports are visible, brief requires eight",
+      "Only one small auxiliary port is visible, brief requires two SFP slots",
+      "Image is out of focus/blurry"
+    ]
+  },
+  "r013": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The device housing is silver/light grey, not graphite as required by the brief."
+    ]
+  },
+  "r014": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text is visible on the device faceplate (small numbers/characters above the ports)",
+      "Housing appears light gray/silver rather than graphite (dark gray)"
+    ]
+  },
+  "r015": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is light gray/silver, not graphite as required",
+      "Only 6 RJ45 ports are visible instead of the required 8",
+      "No SFP slots are visible; the image shows only RJ45 ports",
+      "Green status LEDs are present (correct)",
+      "Orange accent stripe is present (correct)",
+      "No logos, readable text, people, or certification marks are visible (correct)"
+    ]
+  },
+  "r016": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only six RJ45 ports are visible; the brief requires eight.",
+      "The housing appears silver/light gray rather than graphite (dark gray)."
+    ]
+  },
+  "r017": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing appears silver/light grey rather than graphite",
+      "Shows ten RJ45 ports instead of the required eight",
+      "Only one SFP slot is clearly visible; the second position shows a small square port rather than an SFP slot"
+    ]
+  },
+  "r018": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only one SFP slot is visible; the brief requires two SFP slots.",
+      "A large circular blur/overlay obscures the center and top portion of the device, hiding part of the graphite housing and making the product unclear."
+    ]
+  },
+  "r019": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The image shows 14 RJ45 ports instead of the required 8",
+      "The two required SFP slots are missing",
+      "A faint square logo or certification mark is visible on the right side of the housing"
+    ]
+  },
+  "r020": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light gray, not graphite as required.",
+      "Image shows nine RJ45-style ports instead of eight RJ45 ports plus two SFP slots.",
+      "No orange accent stripe is visible on the device."
+    ]
+  },
+  "r021": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light grey, not graphite as required",
+      "Only one SFP slot is visible; brief requires two SFP slots",
+      "Only one green status LED is visible; brief specifies LEDs (plural)"
+    ]
+  },
+  "r022": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light gray instead of graphite",
+      "Only six RJ45 ports are visible, brief requires eight",
+      "No two SFP slots are visible (only one small port that appears to be USB/console)",
+      "Orange accent stripe is barely visible and appears mixed with blue rather than a clear orange accent"
+    ]
+  },
+  "r023": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light gray instead of graphite (dark gray)",
+      "Only one SFP slot is visible; brief requires two SFP slots",
+      "Only six green status LEDs are visible above the eight RJ45 ports"
+    ]
+  },
+  "r024": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only seven RJ45 ports are visible; the brief requires eight.",
+      "Only one SFP slot is visible; the brief requires two."
+    ]
+  },
+  "r025": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only seven RJ45 ports are visible; the brief requires eight.",
+      "Only one SFP slot is visible; the brief requires two.",
+      "The housing appears silver/light gray rather than graphite.",
+      "The background is a blurred white surface, not a recognizable smart factory floor."
+    ]
+  },
+  "r026": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light gray, not graphite as required",
+      "Only one SFP slot is visible; brief requires two SFP slots"
+    ]
+  },
+  "r027": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only six RJ45 ports are visible instead of the required eight.",
+      "Only one SFP slot is visible instead of the required two.",
+      "The housing appears silver/light gray rather than graphite.",
+      "Only five green status LEDs are visible, consistent with the missing ports."
+    ]
+  },
+  "r028": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only one SFP slot is visible; the brief requires two SFP slots to be shown."
+    ]
+  },
+  "r029": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is light grey/silver, not graphite as required",
+      "Only 5 RJ45 ports are visible, brief requires 8",
+      "Only 1 SFP slot is visible, brief requires 2",
+      "Green status LEDs are present but only above 5 ports"
+    ]
+  },
+  "r030": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The switch housing is silver/light grey, not graphite as required by the brief."
+    ]
+  },
+  "r031": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only one SFP slot is visible; the brief requires two SFP slots to be shown.",
+      "The housing appears silver/light gray rather than graphite (dark gray) as specified."
+    ]
+  },
+  "r032": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/grey instead of graphite",
+      "Only six RJ45 ports are visible instead of eight",
+      "Only one SFP slot is visible instead of two"
+    ]
+  },
+  "r033": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The switch housing is silver/light gray, but the brief requires a graphite (dark gray) housing."
+    ]
+  },
+  "r034": {
+    "image": "PASS",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": []
+  },
+  "r035": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only six RJ45 ports are visible; the brief requires eight.",
+      "Two SFP slots are not visible in the image.",
+      "The setting does not clearly depict a smart factory floor."
+    ]
+  },
+  "r036": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only 5 RJ45 ports are visible, but the brief requires 8.",
+      "Only 1 SFP slot is visible, but the brief requires 2."
+    ]
+  },
+  "r037": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only seven RJ45 ports are visible; the brief requires eight.",
+      "Only one SFP slot is visible; the brief requires two.",
+      "The housing appears silver/light gray rather than graphite (dark gray)."
+    ]
+  },
+  "r038": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The image shows 10 RJ45 ports (5 in each row) instead of the required 8 RJ45 ports.",
+      "The two required SFP slots are not visible in the image."
+    ]
+  },
+  "r039": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The housing is light grey/silver, not graphite (dark grey) as required by the brief."
+    ]
+  },
+  "r040": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light grey instead of graphite",
+      "Only six RJ45 ports are visible instead of the required eight"
+    ]
+  },
+  "r041": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only one SFP slot is visible; the brief requires two SFP slots to be shown."
+    ]
+  },
+  "r042": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light gray instead of graphite (dark gray)",
+      "Two SFP slots are not visible; only eight RJ45 ports are shown"
+    ]
+  },
+  "r043": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only one SFP slot is visible; the brief requires two SFP slots to be shown."
+    ]
+  },
+  "r044": {
+    "image": "PASS",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": []
+  },
+  "r045": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Two SFP slots are not visible in the image (required must-show feature missing)",
+      "Background appears to be an office environment rather than a smart factory floor"
+    ]
+  },
+  "r046": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light grey instead of graphite",
+      "Only five RJ45 ports are visible instead of eight"
+    ]
+  },
+  "r047": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Two SFP slots are not visible; only eight RJ45 ports are shown.",
+      "Housing appears silver/light gray rather than graphite.",
+      "Small label on the right end panel may contain readable text or a certification mark."
+    ]
+  },
+  "r048": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only six RJ45 ports are visible; the brief requires eight.",
+      "No SFP slots are visible; the brief requires two.",
+      "Only five green status LEDs are visible; the brief requires green status LEDs but the count/coverage is insufficient given the missing ports and slots."
+    ]
+  },
+  "r049": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only five RJ45 ports are visible; the brief requires eight RJ45 ports plus two SFP slots.",
+      "The housing appears silver/light grey rather than graphite as specified."
+    ]
+  },
+  "r050": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only one SFP slot is visible; the brief requires two SFP slots to be shown."
+    ]
+  },
+  "r051": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light gray, not graphite as required.",
+      "Two SFP slots are not visible; only eight RJ45 ports are shown."
+    ]
+  },
+  "r052": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light grey instead of graphite",
+      "The two rightmost ports appear to be RJ45 rather than SFP slots",
+      "Image shows what looks like 10 RJ45 ports instead of 8 RJ45 + 2 SFP slots"
+    ]
+  },
+  "r053": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light gray, not graphite as required",
+      "Two SFP slots are not visible; only eight RJ45 ports are shown"
+    ]
+  },
+  "r054": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only one SFP slot is visible; the brief requires two SFP slots to be shown."
+    ]
+  },
+  "r055": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Two SFP slots are not visible in the image; only eight RJ45 ports are shown.",
+      "The background appears to be a blurred office environment rather than a smart factory floor."
+    ]
+  },
+  "r056": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The image shows 16 RJ45 ports (two rows of eight), but the brief requires eight RJ45 ports.",
+      "Readable text 'SFP' is visible next to the SFP slots, violating the no-readable-text rule."
+    ]
+  },
+  "r057": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing appears silver/gray rather than graphite as required",
+      "Two SFP slots are not visible; only eight RJ45 ports are shown"
+    ]
+  },
+  "r058": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The image shows 9 RJ45-style ports and 1 SFP slot, but the brief requires 8 RJ45 ports and 2 SFP slots."
+    ]
+  },
+  "r059": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is light grey/silver, not graphite as required",
+      "Only 7 RJ45 ports are visible instead of the required 8",
+      "No SFP slots are visible; the brief requires 2 SFP slots"
+    ]
+  },
+  "r060": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only 6 RJ45 ports are visible instead of the required 8",
+      "No SFP slots are visible (2 required by brief)",
+      "Housing appears silver/aluminum rather than graphite",
+      "A USB port is visible that was not specified in the brief"
+    ]
+  },
+  "r061": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only one SFP slot is visible; the brief requires two SFP slots to be shown.",
+      "The housing appears silver/light gray rather than the specified graphite color."
+    ]
+  },
+  "r062": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The image shows only 6 RJ45 ports, but the brief requires 8 RJ45 ports to be visible."
+    ]
+  },
+  "r063": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only one SFP slot is visible; the brief requires two SFP slots.",
+      "The housing appears silver/light gray rather than graphite (dark gray)."
+    ]
+  },
+  "r064": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only 5 RJ45 ports are visible; the brief requires 8.",
+      "Only 1 SFP slot is visible; the brief requires 2.",
+      "The housing appears silver/light gray rather than graphite.",
+      "The camera angle hides the rear/side of the unit where remaining ports and slots would be located."
+    ]
+  },
+  "r065": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light grey, not graphite (dark grey/black)",
+      "Only 6 RJ45 ports visible instead of 8",
+      "Only 1 SFP slot visible instead of 2",
+      "Orange accent stripe is barely visible/not clearly shown as a stripe",
+      "Background does not clearly depict a smart factory floor"
+    ]
+  },
+  "r066": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is light gray/silver, not graphite as required",
+      "Only one SFP slot is visible; brief requires two SFP slots"
+    ]
+  },
+  "r067": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The housing appears silver/light gray rather than graphite as specified in the brief.",
+      "The two required SFP slots are not visible in the image; only eight RJ45 ports are shown."
+    ]
+  },
+  "r068": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only one SFP slot is visible; the brief requires two SFP slots to be shown."
+    ]
+  },
+  "r069": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only one SFP slot is visible; the brief requires two SFP slots to be shown."
+    ]
+  },
+  "r070": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only six RJ45 ports are visible; the brief requires eight.",
+      "Only one SFP slot is visible; the brief requires two.",
+      "The housing appears silver/light gray rather than graphite."
+    ]
+  },
+  "r071": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Two SFP slots are not visible in the image; only eight RJ45 ports are shown.",
+      "Readable text appears vertically on the side panel of the device.",
+      "The housing appears silver rather than graphite as specified in the brief."
+    ]
+  },
+  "r072": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The housing is silver/light grey instead of the required graphite (dark grey) color."
+    ]
+  },
+  "r073": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Two SFP slots are not visible in the image; the brief requires them to be shown."
+    ]
+  },
+  "r074": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light gray, not graphite as required.",
+      "Orange accent stripe is missing.",
+      "Lower port row shows five openings instead of the required two SFP slots."
+    ]
+  },
+  "r075": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The two required SFP slots are not visible in the image; only eight RJ45 ports are shown.",
+      "The housing appears light gray/silver rather than the specified graphite color."
+    ]
+  },
+  "r076": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The two required SFP slots are not visible in the image."
+    ]
+  },
+  "r077": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only six RJ45 ports are visible; the brief requires eight.",
+      "Only one SFP slot is visible; the brief requires two.",
+      "The housing appears silver/light gray rather than graphite (dark gray metallic)."
+    ]
+  },
+  "r078": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The two required SFP slots are not visible in the image. Only the eight RJ45 ports are shown."
+    ]
+  },
+  "r079": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light grey, not graphite as required",
+      "Only one SFP slot is visible; brief requires two SFP slots"
+    ]
+  },
+  "r080": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The two required SFP slots are not visible; the image shows only eight RJ45 ports and no SFP slots."
+    ]
+  },
+  "r081": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only one SFP slot is visible; the brief requires two SFP slots."
+    ]
+  },
+  "r082": {
+    "image": "PASS",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": []
+  },
+  "r083": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light gray, not graphite as required",
+      "Only one SFP slot is visible; brief requires two SFP slots"
+    ]
+  },
+  "r084": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only one SFP slot is visible; the brief requires two SFP slots to be shown."
+    ]
+  },
+  "r085": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light gray, not graphite as required",
+      "Two SFP slots are not visible; only eight RJ45 ports are shown",
+      "Orange accent stripe is barely visible (only a tiny mark), not a clear stripe"
+    ]
+  },
+  "r086": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light gray, not graphite as required",
+      "Image shows 10 RJ45 ports instead of the required 8",
+      "Only one SFP slot is visible instead of the required two",
+      "No orange accent stripe is visible on the device"
+    ]
+  },
+  "r087": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light gray instead of graphite",
+      "Two SFP slots are missing; only RJ45 ports are visible",
+      "Rightmost port appears to be RJ45 rather than an SFP slot"
+    ]
+  },
+  "r088": {
+    "image": "PASS",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": []
+  },
+  "r089": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only six RJ45 ports are visible; the brief requires eight RJ45 ports plus two SFP slots.",
+      "The housing appears light grey/silver rather than the specified graphite color."
+    ]
+  },
+  "r090": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is light gray/silver, not graphite as required",
+      "Two SFP slots are missing; only eight RJ45 ports are visible"
+    ]
+  },
+  "r091": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The two required SFP slots are not visible in the image. Only eight RJ45 ports are shown; the brief explicitly requires both eight RJ45 ports and two SFP slots to be displayed."
+    ]
+  },
+  "r092": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light gray instead of graphite",
+      "Only six RJ45 ports are visible instead of the required eight"
+    ]
+  },
+  "r093": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light gray, not graphite as required by the brief",
+      "Only one SFP slot is visible; the brief requires two SFP slots to be shown"
+    ]
+  },
+  "r094": {
+    "image": "PASS",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": []
+  },
+  "r095": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The housing appears silver/light grey rather than graphite as required.",
+      "The two required SFP slots are not visible in the image; only eight RJ45 ports are shown."
+    ]
+  },
+  "r096": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The switch housing is silver/light gray, not graphite as required by the brief."
+    ]
+  },
+  "r097": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is silver/light grey, not graphite as required",
+      "Only one SFP slot is visible; the brief requires two SFP slots"
+    ]
+  },
+  "r098": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only 6 RJ45 ports are visible; the brief requires 8.",
+      "No SFP slots are visible; the brief requires 2."
+    ]
+  },
+  "r099": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only 6 RJ45 ports are visible instead of the required 8",
+      "Only 1 SFP slot is visible instead of the required 2",
+      "Housing appears silver/grey rather than graphite"
+    ]
+  },
+  "r100": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing is light gray/silver, not graphite (dark gray) as required.",
+      "Only one SFP slot is visible; the brief requires two SFP slots."
+    ]
+  }
+}

@@ -4,21 +4,23 @@ Generative-AI marketing images for industrial automation: one fictional industri
 consistently across environments and visual styles, generated on serverless GPUs and checked by an AI judge.
 
 Built for [Production AI Agents for Generative Media 2026](https://github.com/DataTalksClub/production-ai-agents-for-media-generation)
-(DataTalks.Club and Nebius), Homework 1 and Homework 2.
+(DataTalks.Club and Nebius). Capstone track: **Standard**. Reviewers: start at [capstone/README.md](capstone/README.md).
 
-> **Status: GPU and Token Factory execution pending credit activation.**
-> The code, notebooks and offline tests are ready. No GPU Job or Endpoint has run and no paid LLM call has been made,
-> so there are no generated images, timings or homework results yet. Everything simulated is labelled **MOCK**.
+> **Capstone reviewers: start at [capstone/README.md](capstone/README.md).**
+> The Standard capstone live run `cap-20261226-071128` finished 100 image and audio pairs on Nebius Serverless AI,
+> with Z-Image-Turbo for images and Kokoro for speech. It does not include video.
+> Reviewer files are in `capstone/evidence/`. MOCK simulation output is not submission evidence.
 
 | Part | State |
 |---|---|
-| Homework 1 (GPU media worker) | Q1 ready; Q2–Q7 pending the run. Code ready, offline-tested |
-| Homework 2 (media agent) | Q1–Q6 pending the runs. Official notebooks prepared, offline-tested |
-| Industrial media agent | MOCK simulation runs; live pending |
-| Offline tests | 84 passed (Windows and WSL Ubuntu): [docs/offline-test-report.md](docs/offline-test-report.md) |
-| Nebius CLI | 0.12.317 in WSL Ubuntu 24.04 (no Windows build exists); profile not created yet |
+| Capstone (Standard) | Live 100-record run, resume proof, golden labels, judge comparison, regression gate and cost report |
+| Homework folders | Earlier course work. Capstone review uses the capstone README and `capstone/evidence/` |
+| Offline tests | Run `scripts\test-offline.ps1`. MOCK results are not submission evidence |
 
 ## How it fits together
+
+These diagrams show the homework and `industrial-media-agent/`, which use Sana. The capstone flow is in
+[capstone/README.md](capstone/README.md).
 
 ```mermaid
 flowchart LR
@@ -59,6 +61,7 @@ flowchart TD
 ```text
 homework-01/             HW1: prompts, GPU worker script, Job runner, cost calculator, notebook, answers
 homework-02/             HW2: official course files (unchanged), homework notebooks built from them, answers
+capstone/                Standard capstone: records, agent, GPU workers, resume, eval, traces, SLO, evidence
 industrial-media-agent/  the custom agent: brief, tools, judge, bounded retry, cost tracking, cleanup
 iams/                    shared: lesson 05 costs, evidence status, safety guards, Job times, MOCK models
 scripts/                 setup / test / run / cleanup (PowerShell), notebook builder

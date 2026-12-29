@@ -5,7 +5,7 @@ import subprocess
 
 from conftest import ROOT
 
-BINARY = {".png", ".webp", ".mp4", ".jpg", ".jpeg", ".gif", ".pyc"}
+BINARY = {".png", ".webp", ".mp4", ".jpg", ".jpeg", ".gif", ".pyc", ".wav"}
 SECRET_PATTERNS = {
     "private key": re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
     "AWS access key id": re.compile(r"\bAKIA[0-9A-Z]{16}\b"),

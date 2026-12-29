@@ -1,0 +1,1098 @@
+{
+  "r001": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text and possible logo/certification markings are visible on the left end panel of the device."
+    ]
+  },
+  "r002": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text is visible on the front panel (port labels/identifiers beneath the RJ45 ports)",
+      "Possible logo or branding marks on the top surface of the unit"
+    ]
+  },
+  "r003": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The required orange accent stripe is not visible on the product housing."
+    ]
+  },
+  "r004": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text/logo is visible on the device faceplate (upper right area), violating the no-logo/no-readable-text rule.",
+      "The required orange accent stripe on the graphite housing is not visible.",
+      "Red indicator lights are prominent at the top right, while the brief specifies green status LEDs.",
+      "It is not clearly possible to verify eight RJ45 ports and two SFP slots from this angle."
+    ]
+  },
+  "r005": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Eight RJ45 ports are not clearly visible; the front panel shows eight vertical mesh/grille sections rather than distinct RJ45 port jacks.",
+      "Two SFP slots are not visible on the device.",
+      "Orange accent stripe is missing from the product; orange appears only in background safety railings, not on the switch housing."
+    ]
+  },
+  "r006": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Missing orange accent stripe \u2014 the image shows a green stripe instead",
+      "Eight RJ45 ports and two SFP slots are not clearly visible or identifiable",
+      "Device form factor appears to be a large server/chassis rather than the specified industrial Ethernet switch"
+    ]
+  },
+  "r007": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The accent stripe is green, but the brief requires an orange accent stripe.",
+      "Readable text is visible on the device front panel (port labels or markings).",
+      "It is not clearly possible to verify eight RJ45 ports and two SFP slots are shown as distinct features."
+    ]
+  },
+  "r008": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text and a possible logo are visible on the right-hand panel of the device, violating the no-text/no-logo rule.",
+      "The eight RJ45 ports are not clearly visible or distinguishable.",
+      "The two SFP slots are not clearly visible or distinguishable."
+    ]
+  },
+  "r009": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The eight RJ45 ports are not clearly visible or countable in the image.",
+      "The two SFP slots are not clearly visible.",
+      "Green status LEDs are not clearly visible; the visible indicators appear orange/yellow rather than green."
+    ]
+  },
+  "r010": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text/logo visible on the left side panel of the device",
+      "People visible in the background of the trade show setting",
+      "Orange accent stripe not clearly visible as specified",
+      "Eight RJ45 ports and two SFP slots not clearly distinguishable/countable from this angle"
+    ]
+  },
+  "r011": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Possible logo or mark visible on the orange accent stripe on top of the unit",
+      "Possible readable text or labels on the left side panel near the power/terminal connections",
+      "Need to confirm all eight RJ45 ports and two SFP slots are clearly distinguishable at this angle"
+    ]
+  },
+  "r012": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text and logos are visible on the front panel of the device, violating the 'no logos, readable text' requirement."
+    ]
+  },
+  "r013": {
+    "image": "PASS",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": []
+  },
+  "r014": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Visible logo/branding on the front panel of the switch",
+      "Readable text visible on the unit",
+      "Missing orange accent stripe on the graphite housing",
+      "Unclear if eight RJ45 ports and two SFP slots are distinctly visible and identifiable"
+    ]
+  },
+  "r015": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Eight RJ45 ports are not clearly visible on the front panel; the vertical sections appear to be vented grilles rather than distinct port jacks.",
+      "Two SFP slots are not visible anywhere on the device.",
+      "Orange accent stripe is not present on the product housing (orange appears only in background safety railings)."
+    ]
+  },
+  "r016": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The accent stripe is green, but the brief requires an orange accent stripe.",
+      "A logo or brand mark is visible on the upper-left corner of the front panel, which violates the no-logo requirement.",
+      "The port panel is not clearly showing or distinguishable as eight RJ45 ports and two SFP slots."
+    ]
+  },
+  "r017": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Missing orange accent stripe on the graphite housing",
+      "Only four RJ45 ports are visible instead of the required eight",
+      "Two SFP slots are not visible in the image",
+      "The top green LED matrix display may be interpreted as readable text or a display panel"
+    ]
+  },
+  "r018": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Eight RJ45 ports are not clearly visible on the device; the front shows a solid graphite grille rather than distinct ports.",
+      "Readable text or markings appear on the right-side panel (small labels/symbols near the ports and SFP slots).",
+      "Possible certification marks or regulatory symbols are visible on the right-side panel."
+    ]
+  },
+  "r019": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Status LEDs appear yellow/amber rather than green",
+      "Accent stripe appears yellow/gold rather than orange",
+      "Possible readable text or port labels visible on the right-side port panel"
+    ]
+  },
+  "r020": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "People are visible in the background",
+      "Readable text/logo is visible on the device (green label on front panel)",
+      "Eight RJ45 ports are not clearly visible",
+      "Two SFP slots are not visible",
+      "Orange accent stripe is not present on the device (a green/yellow stripe appears on the table instead)",
+      "Housing appears blue-grey rather than graphite"
+    ]
+  },
+  "r021": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Eight RJ45 ports are not clearly visible or countable; only LED strips are shown",
+      "Two SFP slots are not clearly visible or distinguishable",
+      "Possible small logo or mark visible on the orange accent stripe",
+      "Possible small text or markings on the left port panel"
+    ]
+  },
+  "r022": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text is visible on the front panel (port/LED labels)",
+      "Two SFP slots are not visible in the current angle",
+      "Orange accents appear as two top panels rather than a stripe"
+    ]
+  },
+  "r023": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The required orange accent stripe is not visible on the graphite housing.",
+      "The eight RJ45 ports and two SFP slots are not clearly distinguishable or countable in the current framing."
+    ]
+  },
+  "r024": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Visible logo and readable text on the device housing (violates the no logos/readable text rule)",
+      "Orange accent stripe is not visible on the graphite housing",
+      "Red status LEDs on the right side may be confused with the required orange accent stripe, but no actual orange stripe is present"
+    ]
+  },
+  "r025": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Housing appears silver/light gray rather than graphite",
+      "Cannot clearly distinguish eight RJ45 ports and two SFP slots; front panel shows a grille pattern instead of distinct port types",
+      "No orange accent stripe visible on the product (orange railings are in the background only)",
+      "Readable text is visible on the top right of the device (appears to show '12' and possibly model text)"
+    ]
+  },
+  "r026": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The accent stripe is green, but the brief requires an orange accent stripe.",
+      "Eight RJ45 ports are not clearly visible; the front is mostly a mesh grille and the side ports are indistinct.",
+      "Two SFP slots are not visible.",
+      "Readable text appears on the front bottom edge and possibly on the side display panel."
+    ]
+  },
+  "r027": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text and logos are visible on the device housing (e.g., markings on the left panel and front face).",
+      "The orange accent stripe is not visible on the graphite housing; only orange indicator lights appear on the right side.",
+      "Two SFP slots are not clearly distinguishable or visible.",
+      "Eight RJ45 ports cannot be confirmed from this angle."
+    ]
+  },
+  "r028": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Only four RJ45 ports are visible, not the required eight.",
+      "Two SFP slots are not visible.",
+      "The right-side panel is overly complex and distracts from the required port layout; it may also imply unreadable text or additional branding.",
+      "The top green LED strip contains indistinct characters that could be interpreted as readable text."
+    ]
+  },
+  "r029": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text appears to be visible on the product housing (port labels or markings on the front/side panel), which violates the 'no readable text' requirement."
+    ]
+  },
+  "r030": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "People are visible in the background on the left side of the image",
+      "A logo or brand name is visible as vertical text on the left side panel of the device",
+      "Readable text appears on the device housing"
+    ]
+  },
+  "r031": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The eight RJ45 ports and two SFP slots are not clearly distinguishable or countable in the image; the port layout is ambiguous and does not confirm the required 8+2 configuration.",
+      "There appears to be a small logo or marking on the orange accent patch on the top housing."
+    ]
+  },
+  "r032": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text is visible on the front panel (port labels/markings above the RJ45 ports)",
+      "The orange accent appears as two separate rectangular panels on top rather than a single accent stripe",
+      "The two SFP slots are not clearly depicted; the orange top areas resemble perforated panels rather than standard SFP cages"
+    ]
+  },
+  "r033": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Missing required orange accent stripe",
+      "Eight RJ45 ports not clearly visible or verifiable",
+      "Two SFP slots not clearly visible or verifiable"
+    ]
+  },
+  "r034": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Visible logo/branding on the front panel",
+      "Readable text visible on LED indicators and port labels",
+      "Missing orange accent stripe on the graphite housing",
+      "Two SFP slots not clearly visible",
+      "Eight RJ45 ports not clearly distinguishable or countable"
+    ]
+  },
+  "r035": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Eight RJ45 ports are not clearly visible or identifiable on the device front",
+      "Two SFP slots are not clearly visible or identifiable",
+      "Orange accent stripe is missing from the product housing (orange appears only in background railings)",
+      "Possible logo or text marking visible on the top-right corner of the device front face"
+    ]
+  },
+  "r036": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The accent stripe is green, but the brief requires an orange accent stripe.",
+      "Eight RJ45 ports and two SFP slots are not clearly visible or distinguishable on the device.",
+      "There appears to be small text or markings along the bottom front edge that may be readable."
+    ]
+  },
+  "r037": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text is visible on the device (port labels and status indicators on the left panel)",
+      "No orange accent stripe is visible on the graphite housing",
+      "The eight RJ45 ports and two SFP slots are not clearly distinguishable from this angle"
+    ]
+  },
+  "r038": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text is visible on the green status display at the top of the unit",
+      "Only five RJ45 ports/LEDs are visible instead of the required eight",
+      "Two SFP slots are not visible in the image",
+      "The orange accent stripe appears to contain markings or text"
+    ]
+  },
+  "r039": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text or logo visible on the orange accent panel",
+      "Readable port labels or small text visible on the side panel near the connectors"
+    ]
+  },
+  "r040": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Missing orange accent stripe on the housing.",
+      "People are visible in the background.",
+      "Readable text and logos are visible on the device (e.g., 'HIRSCHMANN') and in the background.",
+      "Eight RJ45 ports and two SFP slots are not clearly distinguishable due to angle and resolution."
+    ]
+  },
+  "r041": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "A small logo or mark appears to be present on the orange accent stripe",
+      "The specific required features (eight RJ45 ports and two SFP slots) are not clearly distinguishable from the current camera angle",
+      "Small markings or text may be visible on the side panel near the ports"
+    ]
+  },
+  "r042": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Two SFP slots are not visible in the image",
+      "The orange element is a corner panel/block rather than a distinct accent stripe as specified in the brief"
+    ]
+  },
+  "r043": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The required orange accent stripe is not visible on the product housing."
+    ]
+  },
+  "r044": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text is visible on the device (port labels at the bottom and markings on the right-side panel)",
+      "Possible logos or certification marks appear on the right-side panel"
+    ]
+  },
+  "r045": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Eight RJ45 ports and two SFP slots are not visible\u2014they are obscured by the perforated front grille.",
+      "No orange accent stripe is visible on the product housing.",
+      "Readable text or a logo appears on the top surface of the device."
+    ]
+  },
+  "r046": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The eight RJ45 ports and two SFP slots are not clearly visible or distinguishable on the device front panel",
+      "Readable text or labels appear to be present on the device surface (small label areas on the front panel)",
+      "Possible certification marks or logos may be visible on the device"
+    ]
+  },
+  "r047": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Eight RJ45 ports are not clearly visible or countable on the device",
+      "Two SFP slots are not visible",
+      "Orange accent stripe is not present (only orange indicator lights appear on the side panel)"
+    ]
+  },
+  "r048": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text is visible on the orange accent stripe (appears to read 'COOLPLUS'), violating the no-readable-text and no-logo rules.",
+      "The green status area appears to be a digital display with text/symbols rather than simple green status LEDs.",
+      "The port panel does not clearly show eight RJ45 ports and two SFP slots; it shows a mix of terminal blocks and other connectors.",
+      "Small icons or certification-style marks may be visible on the port panel."
+    ]
+  },
+  "r049": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Visible logo or symbol on the orange top accent panel",
+      "Possible certification mark or logo on the right side panel (small yellow/orange square with symbol)",
+      "Possible readable text or port labels on the side panel near the SFP slots"
+    ]
+  },
+  "r050": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "People are visible in the background on the left side.",
+      "Readable text and/or logos appear on the green label on the top front and the orange label on the side face.",
+      "The orange accent stripe is not clearly visible as a design feature; only a small orange label is present."
+    ]
+  },
+  "r051": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text is visible on the left side panel (appears to show model designation and port markings)",
+      "Possible logo or certification markings visible on the left end panel"
+    ]
+  },
+  "r052": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text is visible on the front panel above the ports",
+      "Eight RJ45 ports are not clearly visible; the front connectors appear to be terminal blocks or similar rather than standard RJ45 jacks",
+      "Two SFP slots are not clearly visible; the orange panels on top do not resemble SFP slots",
+      "No clear orange accent stripe; only two separate orange blocks are present"
+    ]
+  },
+  "r053": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "No orange accent stripe is visible on the device (brief requires it).",
+      "A logo or readable text appears embossed on the top surface of the housing (brief prohibits logos and readable text)."
+    ]
+  },
+  "r054": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Visible logo on the top-left of the device housing",
+      "Readable text is present (logo text and text on the right-side panel with red LEDs)",
+      "Right-side panel shows a separate module with text and red LEDs not specified in the brief"
+    ]
+  },
+  "r055": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The eight RJ45 ports and two SFP slots are not clearly visible; the front shows a perforated grille with green LEDs but individual port types are indistinguishable.",
+      "No orange accent stripe is visible on the product itself (orange appears only in background railings).",
+      "A small yellow/orange logo or label mark is visible on the top-right corner of the device front face."
+    ]
+  },
+  "r056": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Eight RJ45 ports and two SFP slots are not clearly visible or distinguishable on the unit",
+      "No orange accent stripe is visible on the graphite housing (only yellow floor marking and green base accents)",
+      "Readable text appears to be present on the front panel near the bottom"
+    ]
+  },
+  "r057": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Eight RJ45 ports are not clearly visible or countable in the image.",
+      "Two SFP slots are not visible.",
+      "The orange accent stripe is not clearly present; only orange indicator lights appear on the side."
+    ]
+  },
+  "r058": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text appears on the orange accent stripe and on the port module labels on the right side",
+      "The eight RJ45 ports and two SFP slots are not clearly distinguishable or visible in the current framing"
+    ]
+  },
+  "r059": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text and a logo are visible on the right-side panel, violating the no-logo/no-readable-text rule.",
+      "Only one SFP slot is visible (left side); the brief requires two SFP slots.",
+      "Nine RJ45 ports appear to be visible (one on the left, eight on the right) instead of the specified eight.",
+      "No distinct orange accent stripe is present on the graphite housing; only orange indicator LEDs are visible."
+    ]
+  },
+  "r060": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "People are visible in the background exhibition hall",
+      "Text and/or logos appear on the device (left side panel and front face)"
+    ]
+  },
+  "r061": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "A logo or text marking is visible on the left end panel of the device, violating the 'no logos or readable text' requirement.",
+      "The eight RJ45 ports are not clearly distinguishable or countable in the image.",
+      "The two SFP slots are not clearly visible as distinct SFP slots on the front panel."
+    ]
+  },
+  "r062": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text is visible on the front panel above the ports (port labels/identification markings).",
+      "Two SFP slots are not clearly visible in the image; only the RJ45 port row is shown.",
+      "The orange accents appear as rectangular patches on the top surface rather than a distinct accent stripe."
+    ]
+  },
+  "r063": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Missing required orange accent stripe on the graphite housing",
+      "Eight RJ45 ports are not clearly visible or countable",
+      "Two SFP slots are not clearly visible or distinct"
+    ]
+  },
+  "r064": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text is visible on the device (e.g., 'DO TEST' in the LED strip area and labels on the right-side panel), violating the 'no readable text' requirement."
+    ]
+  },
+  "r065": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Orange accent stripe is not visible on the product (only appears in background railings)",
+      "Two SFP slots are not visible on the device",
+      "Eight RJ45 ports are not clearly distinguishable; the front shows a vented grille rather than distinct port faces"
+    ]
+  },
+  "r066": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The accent stripe is green/lime, not orange as required by the brief.",
+      "Eight RJ45 ports and two SFP slots are not clearly visible or distinguishable on the front panel.",
+      "Readable text appears to be present on the device (small display panel and possible model labeling)."
+    ]
+  },
+  "r067": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Eight RJ45 ports are not clearly visible on the device; the front panel is dominated by green LEDs rather than distinct port openings, and the side panel shows fewer than eight ports.",
+      "Readable text and/or logos appear to be present on the left panel and bottom edge of the housing.",
+      "An orange accent stripe on the graphite housing is not clearly visible (only orange indicator lights are present)."
+    ]
+  },
+  "r068": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text is visible on the device front panel (including what appears to be model markings and port labels)",
+      "The eight RJ45 ports and two SFP slots are not clearly distinguishable or countable in the current view",
+      "Possible logo or certification marks are visible on the device"
+    ]
+  },
+  "r069": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text is visible on the right side panel of the device (and possibly small port labels on the front). The brief strictly prohibits any readable text."
+    ]
+  },
+  "r070": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Missing orange accent stripe on the device housing",
+      "People are visible in the background trade show environment",
+      "Readable text appears on device panels and port labels",
+      "Two SFP slots are not clearly visible or distinguishable",
+      "Eight RJ45 ports are not clearly countable from this angle"
+    ]
+  },
+  "r071": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The required port configuration (eight RJ45 ports and two SFP slots) is not clearly distinguishable or countable from the current angle.",
+      "A small logo or mark appears on the orange accent stripe, violating the 'no logos' requirement."
+    ]
+  },
+  "r072": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text is visible on the front panel above the ports (port labels/numbering).",
+      "The two SFP slots are not visible; the orange elements on top are large panels with holes, not SFP transceiver cages.",
+      "The orange accent appears as two large blocks rather than a stripe.",
+      "The eight RJ45 ports are not clearly depicted as standard RJ45 jacks (they appear as gold/yellow openings).",
+      "Possible logo or branding marks are visible on the front panel."
+    ]
+  },
+  "r073": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The required orange accent stripe is not visible on the device.",
+      "Readable text appears to be present on the front panel (port labels and status indicators).",
+      "It is unclear whether exactly eight RJ45 ports and two SFP slots are clearly distinguishable as required."
+    ]
+  },
+  "r074": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text is visible on the right-side panel/interface of the switch",
+      "The right-side status indicators appear to be red rather than green",
+      "Possible certification or regulatory markings are visible on the right-side panel"
+    ]
+  },
+  "r075": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The orange accent stripe is not visible on the product housing (only orange railings appear in the background).",
+      "The eight RJ45 ports and two SFP slots are not clearly distinguishable; the front panel shows a grille/mesh with green LEDs but the specific port types and counts are not visible."
+    ]
+  },
+  "r076": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The accent stripe is green/lime, not orange as required by the brief.",
+      "Eight RJ45 ports and two SFP slots are not clearly visible or distinguishable on the front panel.",
+      "There appears to be a small display panel on the left side with potentially readable text or information."
+    ]
+  },
+  "r077": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text is visible on the bottom edge of the device",
+      "A logo or brand marking appears on the left side panel",
+      "Certification or regulatory markings may be present on the device housing"
+    ]
+  },
+  "r078": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Visible logo/branding in the orange rectangle on the top right of the device",
+      "Readable text appears on the device faceplate",
+      "Port layout is not clearly showing the required eight RJ45 ports and two SFP slots"
+    ]
+  },
+  "r079": {
+    "image": "PASS",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": []
+  },
+  "r080": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "People are visible in the background on the left side of the image.",
+      "No orange accent stripe is visible on the device housing.",
+      "Text appears to be present on the left-side panel of the switch.",
+      "Two SFP slots are not clearly visible or distinguishable."
+    ]
+  },
+  "r081": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text or logo visible on the left end panel of the device",
+      "Port layout does not clearly show exactly eight RJ45 ports and two SFP slots as distinct, countable features"
+    ]
+  },
+  "r082": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text is visible on the front panel (port labels/identifiers above the RJ45 and SFP ports), which violates the 'no readable text' requirement."
+    ]
+  },
+  "r083": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Missing required orange accent stripe (image shows green accents/LEDs instead)",
+      "Possible readable text on port labels/front panel",
+      "Eight RJ45 ports and two SFP slots are not clearly distinguishable/countable"
+    ]
+  },
+  "r084": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text is visible on the right-hand panel and possibly on the white label area",
+      "A logo or brand marking appears to be present on the front face",
+      "The eight RJ45 ports are not clearly distinguishable or countable",
+      "The two SFP slots are not visible",
+      "The orange accent stripe is not clearly visible as a design element"
+    ]
+  },
+  "r085": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Orange accent stripe is not visible on the product housing",
+      "Eight RJ45 ports are not clearly visible on the front panel",
+      "Two SFP slots are not clearly visible",
+      "Possible logo or readable text visible on the top-right of the device housing"
+    ]
+  },
+  "r086": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The accent stripe is green/yellow, not orange as required by the brief.",
+      "Readable text (appears to be a model marking) is visible on the front of the device.",
+      "The specific port configuration (eight RJ45 ports and two SFP slots) is not clearly distinguishable or verifiable in the current framing."
+    ]
+  },
+  "r087": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text and logos are visible on the device housing (violates the no logos/readable text rule)",
+      "Eight RJ45 ports are not clearly visible or distinguishable",
+      "Two SFP slots are not clearly visible",
+      "Orange accent stripe is not clearly present (only orange indicator lights on the right side)"
+    ]
+  },
+  "r088": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text and possible logos are visible on the right-hand panel of the device.",
+      "Eight RJ45 ports are not clearly visible or countable in the current framing.",
+      "Two SFP slots are not clearly visible.",
+      "Certification-style markings may be present in the text area on the right panel."
+    ]
+  },
+  "r089": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text and a logo are visible on the right-hand panel (branding/markings).",
+      "The port layout does not match the brief: the device shows many more than eight RJ45 ports, and the two SFP slots are not clearly presented as specified.",
+      "No distinct orange accent stripe is visible\u2014only orange indicator LEDs."
+    ]
+  },
+  "r090": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "People are visible in the background on the left side",
+      "A logo or brand name appears on the left side of the device housing",
+      "Readable text is visible on background screens/signage",
+      "The orange accent stripe is not clearly visible or prominent"
+    ]
+  },
+  "r091": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Eight RJ45 ports are not clearly visible or countable from the current angle",
+      "The orange accent appears as a rectangular patch rather than a stripe",
+      "A possible logo mark is visible on the orange accent area"
+    ]
+  },
+  "r092": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Two SFP slots are not visible or identifiable in the image.",
+      "The orange accent appears as a circular LED/light on the top right, not the specified orange accent stripe."
+    ]
+  },
+  "r093": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The required orange accent stripe is not visible on the graphite housing.",
+      "The eight RJ45 ports and two SFP slots are not clearly distinguishable/countable from this angle."
+    ]
+  },
+  "r094": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Visible logo/branding on the front panel",
+      "Readable text visible on the device",
+      "Missing orange accent stripe required by brief",
+      "Cannot clearly verify eight RJ45 ports and two SFP slots are shown"
+    ]
+  },
+  "r095": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Missing required orange accent stripe on the housing",
+      "Eight RJ45 ports are not clearly visible (front appears to be a mesh/grille rather than a port panel)",
+      "Two SFP slots are not visible",
+      "Possible logo or text marking visible on the top front edge of the device"
+    ]
+  },
+  "r096": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Eight RJ45 ports are not clearly visible or countable on the product",
+      "Two SFP slots are not clearly visible on the product",
+      "Orange accent stripe is not visible on the product housing (only appears in background elements)"
+    ]
+  },
+  "r097": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Eight RJ45 ports are not clearly visible or countable on the device",
+      "Two SFP slots are not clearly visible",
+      "Orange accent stripe is not visible (only an orange indicator light appears on the side)",
+      "Readable text appears to be present on the device housing and port area"
+    ]
+  },
+  "r098": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "The orange accent stripe is not visible on the graphite housing.",
+      "Eight RJ45 ports and two SFP slots are not clearly visible or distinguishable on the front panel.",
+      "Readable text appears on the device front panel (labels and markings)."
+    ]
+  },
+  "r099": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "Readable text is visible on the top housing surface",
+      "Two SFP slots are not visible in the current view (only eight RJ45 ports are shown)",
+      "Possible logo or branding markings appear on the top plate"
+    ]
+  },
+  "r100": {
+    "image": "RETRY",
+    "audio": "PASS",
+    "audio_problems": [],
+    "image_source": "nvidia/Nemotron-3.5-Super-VL",
+    "problems": [
+      "People are visible in the background on the left side, violating the 'no people' requirement.",
+      "The orange accent stripe is not visible on the product housing.",
+      "Eight RJ45 ports are not clearly visible or countable from this angle.",
+      "Two SFP slots are not clearly visible."
+    ]
+  }
+}

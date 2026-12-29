@@ -55,6 +55,12 @@ huggingface/
 
 # --- Job request files the runners write next to outputs (no secrets, but regenerated) -----
 **/request.json
+!capstone/request.example.json
+
+# --- Capstone local runs and MOCK simulation ----------------------------------------------
+capstone/runs/
+capstone/outputs/
+capstone/mock-out/
 
 # --- OS / editors -----------------------------------------------------------------------------
 .DS_Store

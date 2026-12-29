@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "failures": [],
+  "system": {
+    "finished": 100,
+    "success_rate": 1.0,
+    "p95_asset_s": 2.062,
+    "slo_met": true
+  },
+  "agent": {
+    "job_ids": [
+      "aijob-e00ffptc97wwwh5tap",
+      "aijob-e00bwg4vpenn26ynsz",
+      "aijob-e00b28ymbdshsashgh",
+      "aijob-e00q8me7t2p7wqdd8r"
+    ],
+    "interrupted": true,
+    "resume_fingerprints": 8,
+    "regenerated": []
+  },
+  "media": {
+    "reviewed": 100,
+    "missing_verdicts": []
+  },
+  "evaluation": {
+    "golden": 20,
+    "image": {
+      "n": 20,
+      "agreement": 0.95,
+      "matches": 19,
+      "majority_baseline_label": "RETRY",
+      "majority_baseline_agreement": 1.0
+    },
+    "audio": {
+      "n": 20,
+      "agreement": 1.0,
+      "matches": 20,
+      "majority_baseline_label": "PASS",
+      "majority_baseline_agreement": 1.0
+    }
+  },
+  "baseline_compared": true,
+  "go_nogo": {
+    "engineering_run": "GO",
+    "campaign_media": "NO-GO",
+    "reason": "The engineering checks can pass while the golden-set media is still RETRY. Campaign use needs a later media pass."
+  }
+}

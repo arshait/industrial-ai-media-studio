@@ -1,0 +1,10 @@
+{
+  "records": "/job/records.csv",
+  "out": "/data/capstone/example-run",
+  "pause_after": 0,
+  "width": 1024,
+  "height": 1024,
+  "seed": 21,
+  "negative_prompt": "logo, brand name, readable text, letters, numbers, digits, label, sticker, watermark, signature, people, person, face, hands, blurry, deformed, laptop, keyboard, server chassis, rack server, rear panel, back panel, side view, multiple rows of ports",
+  "audio_model": "hexgrad/Kokoro-82M"
+}
