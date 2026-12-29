@@ -3,6 +3,7 @@
     python capstone/run.py
     python capstone/run.py --simulate
     python capstone/run.py --live --stage generate --price-per-hour <USD/h>
+    python capstone/run.py --live --stage agent --sample --price-per-hour <USD/h>
 
 The default command validates the 100 records and prints the Job it would create.
 `--simulate` runs the agent against the MOCK backend, including an interrupt and resume.
@@ -15,35 +16,44 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
-import os
+import math
+import re
 import shutil
-import subprocess
+import signal
 import sys
 import time
 from datetime import UTC, datetime
 from pathlib import Path
 
 from dotenv import load_dotenv
+from pydantic_ai import AgentRunError, RunUsage, UsageLimits
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE))
 
-from studio_agent import Batch, build_agent, simulation_model  # noqa: E402
-from backend import LiveBackend, MockBackend, bucket_from_env, dry_run_command  # noqa: E402
+from studio_agent import Batch, build_agent, live_agent_model, simulation_model  # noqa: E402
+from backend import TERMINAL, LiveBackend, MockBackend, bucket_from_env, dry_run_command  # noqa: E402
 from evaluate import compare, read_labels  # noqa: E402
 from judge import judge_cost, live_judge as build_live_judge, review_image  # noqa: E402
-from media import audio_checks, fingerprint, png_complete, record_done  # noqa: E402
+from live_steps import (  # noqa: E402
+    LiveMedia,
+    download_run,
+    finished_ids,
+    finished_images,
+    job_seconds,
+    submit_rows,
+    write_media_summary,
+)
+from media import audio_checks, fingerprint  # noqa: E402
 from records import read_csv, write_csv, write_default_inputs  # noqa: E402
 from regression import evaluate_gate, write_baseline  # noqa: E402
 from report import build_report, local_reviews  # noqa: E402
-from state import RunState, write_json  # noqa: E402
+from state import RunState, RunStopped, write_json  # noqa: E402
 from iams.safety import LiveRunRefused, check_env, require_live  # noqa: E402
 
 SETTINGS = json.loads((HERE / "settings.json").read_text(encoding="utf-8"))
-S3_ENDPOINT = os.getenv("S3_ENDPOINT_URL", SETTINGS["s3_endpoint_default"])
-TERMINAL = {"COMPLETED", "FAILED", "ERROR", "CANCELLED", "CANCELED"}
 
 
 def load_settings_records(sample: bool) -> list[dict[str, str]]:
@@ -107,57 +117,6 @@ async def simulate(out_dir: Path, interrupt_after: int) -> dict:
     return summary
 
 
-def aws_ls(prefix: str) -> list[str]:
-    result = subprocess.run(
-        ["aws", "s3", "ls", prefix, "--recursive", "--endpoint-url", S3_ENDPOINT],
-        capture_output=True,
-        text=True,
-    )
-    if result.returncode:
-        raise RuntimeError(result.stderr.strip() or "aws s3 ls failed")
-    keys = []
-    for line in result.stdout.splitlines():
-        parts = line.split()
-        if parts:
-            keys.append(parts[-1])
-    return keys
-
-
-def aws_cp(src: str, dst: Path) -> None:
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(
-        ["aws", "s3", "cp", src, str(dst), "--endpoint-url", S3_ENDPOINT],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
-
-
-def download_run(bucket: str, run_id: str, out_dir: Path, record_ids: list[str]) -> None:
-    del record_ids
-    prefix = f"s3://{bucket}/{SETTINGS['s3_prefix']}/{run_id}"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    result = subprocess.run(
-        ["aws", "s3", "sync", prefix, str(out_dir), "--endpoint-url", S3_ENDPOINT],
-        capture_output=True,
-        text=True,
-    )
-    if result.returncode:
-        raise RuntimeError(result.stderr.strip() or "aws s3 sync failed")
-
-
-def finished_ids(out_dir: Path, record_ids: list[str]) -> list[str]:
-    return [record_id for record_id in record_ids if record_done(out_dir / "assets" / record_id)]
-
-
-def finished_images(out_dir: Path, record_ids: list[str]) -> list[str]:
-    return [
-        record_id
-        for record_id in record_ids
-        if png_complete(out_dir / "assets" / record_id / "image.png")
-    ]
-
-
 def wait_for_finished(
     backend: LiveBackend,
     job_id: str,
@@ -176,14 +135,16 @@ def wait_for_finished(
             except RuntimeError:
                 backend.cancel(job_id)
                 raise
-        download_run(bucket, run_id, out_dir, record_ids)
+        download_run(bucket, run_id, out_dir)
         done = finished_ids(out_dir, record_ids)
         status = backend.status(job_id)["status"]
         print(f"{job_id} {status} finished {len(done)}/{len(record_ids)}", flush=True)
         if len(done) >= needed:
             return done
         if status in TERMINAL:
-            return done
+            # The Job may have written its last files after the sync above.
+            download_run(bucket, run_id, out_dir)
+            return finished_ids(out_dir, record_ids)
         time.sleep(5)
     backend.cancel(job_id)
     raise TimeoutError(job_id)
@@ -207,14 +168,15 @@ def wait_for_images(
             except RuntimeError:
                 backend.cancel(job_id)
                 raise
-        download_run(bucket, run_id, out_dir, record_ids)
+        download_run(bucket, run_id, out_dir)
         done = finished_images(out_dir, record_ids)
         status = backend.status(job_id)["status"]
         print(f"{job_id} {status} images {len(done)}/{len(record_ids)}", flush=True)
         if len(done) >= needed:
             return done
         if status in TERMINAL:
-            return done
+            download_run(bucket, run_id, out_dir)
+            return finished_images(out_dir, record_ids)
         time.sleep(5)
     backend.cancel(job_id)
     raise TimeoutError(job_id)
@@ -251,9 +213,7 @@ def live_generate(price_per_hour: float, sample: bool) -> None:
             raise RuntimeError(f"budget_limit ${budget:.2f}")
 
     def start_job(label: str, job_rows: list[dict[str, str]], stage: str, pause: int, purpose: str) -> str:
-        path = run_dir / f"{label}.csv"
-        write_csv(path, job_rows)
-        job_id = backend.submit(label, path, pause_after=pause, stage=stage)
+        job_id = submit_rows(backend, run_dir, label, job_rows, stage, pause)
         active_jobs.append(job_id)
         state.add_job(job_id, [row["id"] for row in job_rows], purpose)
         print(f"submitted {job_id} {stage} {label}", flush=True)
@@ -335,7 +295,7 @@ def live_generate(price_per_hour: float, sample: bool) -> None:
                 guard,
             )
             backend.cancel(audio_resume)
-            download_run(bucket, run_id, out_dir, state.data["record_ids"])
+            download_run(bucket, run_id, out_dir)
             after = {
                 record_id: fingerprint(out_dir / "assets" / record_id) for record_id in before
             }
@@ -356,46 +316,176 @@ def live_generate(price_per_hour: float, sample: bool) -> None:
     for job in list(state.data["jobs"]):
         info = backend.status(job["job_id"])
         state.set_job_status(job["job_id"], info["status"])
-        created = info.get("created_at")
-        finished = info.get("finished_at")
-        if not finished and info["status"] in {"CANCELLED", "CANCELED"}:
-            finished = cancel_finished_at(job["job_id"])
-        if not finished:
-            finished = datetime.now(UTC).isoformat()
-        if created:
-            start = datetime.fromisoformat(created.replace("Z", "+00:00"))
-            end = datetime.fromisoformat(str(finished).replace("Z", "+00:00"))
-            gpu_seconds += max(0.0, (end - start).total_seconds())
-    gpu_usd = gpu_seconds * price_per_hour / 3600
-    reviews = local_reviews(out_dir, rows)
-    summary = build_report(
+        gpu_seconds += job_seconds(info)
+    summary = write_media_summary(
         out_dir=out_dir,
-        records=rows,
-        state=state.data,
-        settings=SETTINGS,
-        gpu_usd=gpu_usd,
-        judge_usd=0.0,
-        reviews=reviews,
+        rows=rows,
+        state=state,
+        gpu_seconds=gpu_seconds,
+        price_per_hour=price_per_hour,
         status="ACTUAL-media-pending-judge",
+        extra={
+            "note": (
+                "GPU media and Job cost are recorded. Image verdicts stay pending until the judge stage. "
+                "Accepted-asset cost uses the later judge PASS set."
+            )
+        },
     )
-    summary["price_per_hour_usd"] = price_per_hour
-    summary["gpu_seconds"] = round(gpu_seconds, 3)
-    summary["note"] = (
-        "GPU media and Job cost are recorded. Image verdicts stay pending until the judge stage. "
-        "Accepted-asset cost uses the later judge PASS set."
-    )
-    write_json(out_dir / "summary.json", summary)
     print(json.dumps({"run_id": run_id, "finished": summary["finished"], "jobs": state.data["jobs"]}, indent=2))
 
 
-def cancel_finished_at(job_id: str) -> str | None:
-    from backend import cli
+AGENT_RUN_ID = re.compile(r"agent-\d{8}-\d{6}")
 
-    payload = json.loads(cli("ai", "job", "operation", "list", "--resource-id", job_id, "--format", "json"))
-    for op in payload.get("operations") or payload.get("items") or []:
-        if str(op.get("description") or "").lower() == "cancel job" and op.get("finished_at"):
-            return op["finished_at"]
-    return None
+
+def live_agent(
+    price_per_hour: float, sample: bool, run_id: str | None = None, budget_usd: float | None = None
+) -> dict:
+    """The agent starts, checks and resumes the Jobs through its tools. Limits are enforced in code."""
+    limits = SETTINGS["agent_run"]
+    if not (math.isfinite(price_per_hour) and price_per_hour > 0):
+        raise SystemExit("--price-per-hour must be above 0")
+    if budget_usd is not None and not 0 < budget_usd <= limits["budget_usd"]:
+        raise SystemExit(f"--budget-usd must be above 0 and at most {limits['budget_usd']:.2f}")
+    if run_id and not AGENT_RUN_ID.fullmatch(run_id):
+        raise SystemExit("--stage agent resumes only its own runs: agent-YYYYMMDD-HHMMSS")
+    try:
+        # interactive=True: the phrase is needed even when stdin is not a terminal.
+        require_live(True, "capstone agent (GPU Jobs and Token Factory)", interactive=True)
+    except EOFError as exc:
+        raise LiveRunRefused("capstone agent: not confirmed. Nothing was started.") from exc
+    check_env(["BUCKET", "NEBIUS_API_KEY"])
+    if shutil.which("nebius") is None or shutil.which("aws") is None:
+        raise SystemExit("The live agent needs the nebius and aws CLIs. Run it from WSL Ubuntu.")
+
+    resuming = run_id is not None
+    run_id = run_id or f"agent-{datetime.now(UTC).strftime('%Y%m%d-%H%M%S')}"
+    run_dir = HERE / "runs" / run_id
+    out_dir = HERE / "outputs" / run_id
+    if resuming:
+        if not (run_dir / "state.json").is_file():
+            raise SystemExit(f"no saved state for {run_id}")
+        rows = read_csv(run_dir / "records.csv")
+    else:
+        rows = load_settings_records(sample)
+        run_dir.mkdir(parents=True)
+        out_dir.mkdir(parents=True)
+        write_csv(run_dir / "records.csv", rows)
+    lock = run_dir / "agent.lock"
+    try:
+        lock.touch(exist_ok=False)
+    except FileExistsError:
+        raise SystemExit(f"{lock} exists. Delete it only if no other process is running {run_id}.") from None
+    try:
+        return _run_live_agent(run_id, run_dir, out_dir, rows, price_per_hour, sample, budget_usd, limits)
+    finally:
+        lock.unlink()
+
+
+def _run_live_agent(
+    run_id: str,
+    run_dir: Path,
+    out_dir: Path,
+    rows: list[dict[str, str]],
+    price_per_hour: float,
+    sample: bool,
+    budget_usd: float | None,
+    limits: dict,
+) -> dict:
+    state = RunState(run_dir / "state.json", run_id, [row["id"] for row in rows])
+    budget = budget_usd or state.data.get("budget_usd") or limits["sample_budget_usd" if sample else "budget_usd"]
+    state.data["budget_usd"] = budget
+    # The spot price can change between two processes. Count the whole run at the higher one.
+    price_per_hour = max(price_per_hour, state.data.get("price_per_hour", 0.0))
+    state.data["price_per_hour"] = price_per_hour
+    state.save()
+    settings = {**SETTINGS, "job_timeout": limits["job_timeout"]}
+    media = LiveMedia(
+        backend=LiveBackend(bucket=bucket_from_env(), run_id=run_id, run_dir=run_dir, settings=settings),
+        state=state,
+        out_dir=out_dir,
+        price_per_hour=price_per_hour,
+        budget_usd=budget,
+        max_checks=limits["max_checks"],
+        poll_s=limits["poll_s"],
+    )
+    batch = Batch(
+        state=state,
+        backend=media,
+        records={row["id"]: row for row in rows},
+        out_dir=out_dir,
+        max_jobs=limits["max_jobs"],
+    )
+    usage_limits = UsageLimits(
+        request_limit=limits["request_limit"],
+        tool_calls_limit=limits["tool_calls_limit"],
+        total_tokens_limit=limits["total_tokens_limit"],
+    )
+    usage = RunUsage()
+    print(f"agent run {run_id}: {len(rows)} records, GPU budget ${budget:.2f}", flush=True)
+
+    def stop(signum, frame):
+        raise KeyboardInterrupt
+
+    # SIGHUP is a closed terminal. Windows does not have it.
+    names = [name for name in ("SIGTERM", "SIGHUP") if hasattr(signal, name)]
+    previous = {getattr(signal, name): signal.signal(getattr(signal, name), stop) for name in names}
+    previous[signal.SIGINT] = signal.getsignal(signal.SIGINT)
+    result = None
+    try:
+        agent = build_agent(live_agent_model(limits))
+        result = asyncio.run(
+            agent.run("Produce the campaign batch.", deps=batch, usage_limits=usage_limits, usage=usage)
+        )
+    except (RunStopped, AgentRunError) as exc:
+        print(f"agent stopped: {exc}", flush=True)
+    finally:
+        for number in previous:
+            signal.signal(number, signal.SIG_IGN)  # a second Ctrl+C must not stop the cancellation
+        left_running = batch.close()
+        for number, handler in previous.items():
+            signal.signal(number, handler)
+        for job_id in left_running:
+            print(f"WARNING {job_id} may still be running. Cancel it: nebius ai job cancel {job_id}", flush=True)
+        try:
+            media.sync()
+            batch.refresh_finished()
+        except (RuntimeError, OSError) as exc:
+            print(f"last download failed: {exc}", flush=True)
+        if state.missing():
+            print(f"unfinished: {len(state.missing())}. Continue with --run-id {run_id}", flush=True)
+
+    state.data["regenerated"] = batch.changed_records()
+    state.save()
+    summary = write_media_summary(
+        out_dir=out_dir,
+        rows=rows,
+        state=state,
+        gpu_seconds=media.gpu_seconds(),
+        price_per_hour=price_per_hour,
+        status="ACTUAL-agent-media-pending-judge",
+        extra={
+            "driver": "PydanticAI agent tools",
+            "agent_models": [limits["model"], limits["fallback_model"]],
+            "agent_usage": {
+                "requests": usage.requests,
+                "tool_calls": usage.tool_calls,
+                "input_tokens": usage.input_tokens,
+                "output_tokens": usage.output_tokens,
+            },
+            "agent_output": str(result.output) if result else None,
+            "note": "Agent model tokens are counted but not priced. Image verdicts are pending.",
+        },
+    )
+    print(json.dumps({"run_id": run_id, "finished": summary["finished"], "gpu_usd": summary["gpu_usd"]}, indent=2))
+    problems = {
+        "agent stopped early": result is None,
+        "records unfinished": state.missing(),
+        "finished files changed": state.data["regenerated"],
+        "Jobs not confirmed as stopped": left_running,
+    }
+    if any(problems.values()):
+        raise SystemExit(f"{run_id} failed: " + ", ".join(name for name, found in problems.items() if found))
+    return summary
 
 
 def live_judge_stage(run_id: str) -> None:
@@ -488,8 +578,9 @@ def main() -> None:
     parser.add_argument("--simulate", action="store_true")
     parser.add_argument("--sample", action="store_true", help="use the 3-record reviewer sample")
     parser.add_argument("--live", action="store_true")
-    parser.add_argument("--stage", choices=("generate", "judge"), default="generate")
+    parser.add_argument("--stage", choices=("generate", "agent", "judge"), default="generate")
     parser.add_argument("--price-per-hour", type=float)
+    parser.add_argument("--budget-usd", type=float, help="GPU cap for --stage agent")
     parser.add_argument("--run-id")
     parser.add_argument("--eval", action="store_true")
     parser.add_argument("--gate", action="store_true")
@@ -518,6 +609,11 @@ def main() -> None:
             if args.price_per_hour is None:
                 raise SystemExit("--live --stage generate needs --price-per-hour from the spot price at run time")
             live_generate(args.price_per_hour, args.sample)
+            return
+        if args.stage == "agent":
+            if args.price_per_hour is None:
+                raise SystemExit("--live --stage agent needs --price-per-hour from the spot price at run time")
+            live_agent(args.price_per_hour, args.sample, args.run_id, args.budget_usd)
             return
         if not args.run_id:
             raise SystemExit("--live --stage judge needs --run-id")

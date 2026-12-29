@@ -29,6 +29,19 @@
   "disk": "100Gi",
   "job_timeout": "1h",
   "budget_usd": 8.0,
+  "agent_run": {
+    "model": "zai-org/GLM-5.3-Flash",
+    "fallback_model": "nvidia/Nemotron-3.5-Super-VL",
+    "budget_usd": 2.0,
+    "sample_budget_usd": 1.0,
+    "job_timeout": "20m",
+    "max_jobs": 6,
+    "max_checks": 60,
+    "poll_s": 45,
+    "request_limit": 80,
+    "tool_calls_limit": 80,
+    "total_tokens_limit": 400000
+  },
   "slo": {
     "success_rate_min": 0.95,
     "p95_asset_s_max": 8.0,

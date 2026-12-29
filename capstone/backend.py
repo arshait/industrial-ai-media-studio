@@ -20,6 +20,7 @@ from state import write_json
 
 HERE = Path(__file__).resolve().parent
 WORKER_IMAGE = "docker.io/mnrozhkov/santa-worker:v0.1.0"
+TERMINAL = {"COMPLETED", "FAILED", "ERROR", "CANCELLED", "CANCELED"}
 PNG_1X1 = (
     b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01"
     b"\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc\xf8\xcf\xc0"
@@ -50,7 +51,17 @@ class MockBackend:
         self.interrupted_fingerprints: dict[str, dict[str, str]] = {}
         self._next = 1
 
-    def submit(self, record_ids: list[str], records: dict[str, dict], purpose: str) -> str:
+    def sync(self) -> None:
+        """MOCK files are already local."""
+
+    def plan(self, record_ids: list[str]) -> tuple[str, list[str]]:
+        """One MOCK Job writes the image and the audio of a record."""
+        return "pair", list(record_ids)
+
+    def submit(
+        self, record_ids: list[str], records: dict[str, dict], purpose: str, stage: str = "pair"
+    ) -> str:
+        del stage
         job_id = f"MOCK-job-{self._next}"
         self._next += 1
         self.jobs[job_id] = {
@@ -100,6 +111,11 @@ class MockBackend:
             produced += 1
         if all(record_done(self.out_dir / "assets" / record_id) for record_id in job["record_ids"]):
             job["status"] = "COMPLETED"
+        return self.status(job_id)
+
+    async def poll(self, job_id: str) -> dict:
+        if self.jobs[job_id]["status"] == "RUNNING":
+            return self.advance(job_id)
         return self.status(job_id)
 
     def status(self, job_id: str) -> dict:
@@ -225,7 +241,7 @@ class LiveBackend:
         import subprocess
 
         key = f"{self.settings['s3_prefix']}/{self.run_id}/{label}-records.csv"
-        endpoint = self.settings["s3_endpoint_default"]
+        endpoint = os.getenv("S3_ENDPOINT_URL", self.settings["s3_endpoint_default"])
         subprocess.run(
             [
                 "aws",
@@ -301,12 +317,12 @@ class LiveBackend:
 
     def cancel(self, job_id: str) -> dict:
         current = self.status(job_id)
-        if current["status"] not in {"COMPLETED", "FAILED", "ERROR", "CANCELLED", "CANCELED"}:
+        if current["status"] not in TERMINAL:
             cli("ai", "job", "cancel", job_id)
         deadline = time.monotonic() + 180
         while time.monotonic() < deadline:
             current = self.status(job_id)
-            if current["status"] in {"COMPLETED", "FAILED", "ERROR", "CANCELLED", "CANCELED"}:
+            if current["status"] in TERMINAL:
                 return current
             time.sleep(2)
         raise TimeoutError(f"{job_id} did not stop after cancel")
@@ -315,7 +331,7 @@ class LiveBackend:
         deadline = time.monotonic() + timeout_s
         while time.monotonic() < deadline:
             current = self.status(job_id)
-            if current["status"] in {"COMPLETED", "FAILED", "ERROR", "CANCELLED", "CANCELED"}:
+            if current["status"] in TERMINAL:
                 return current
             time.sleep(5)
         raise TimeoutError(f"{job_id} still running")

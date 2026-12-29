@@ -30,12 +30,28 @@ The image Job writes `image.png` and `image.json`. The audio Job then writes `au
 
 `studio_agent.py` is a PydanticAI agent with four tools:
 
-1. `missing_records`: ids that still need a finished image and audio pair
-2. `submit_media_job`: starts an asynchronous GPU Job and returns its Job ID
-3. `check_media_job`: reads that Job ID from saved state
+1. `missing_records`: downloads new files, then returns the ids that still need a finished image and audio pair, and any active Job ID
+2. `submit_media_job`: starts one asynchronous GPU Job and returns its Job ID
+3. `check_media_job`: reads the current status of a Job by its ID
 4. `resume_missing_job`: starts a new Job only for unfinished records
 
-**What ran where:** the agent runs offline, with a scripted model and a MOCK backend (`run.py --simulate`). The paid run did not use an LLM to choose tools. `live_generate` in `run.py` drove it with fixed code that submits Jobs, polls them by Job ID, saves the same `state.json` and resumes unfinished records.
+**What ran where:** fixed batch code, not the agent, drove the published 100-record paid run. That code is `live_generate` in `run.py`. No LLM chose a tool in that run.
+
+The agent has two ways to run:
+
+- **Offline simulation**, `--simulate`: a scripted model and a MOCK backend.
+- **Live**, `--live --stage agent`: a Token Factory model calls the same four tools, and they start real Nebius Jobs. This path was added after the published run. **It is tested offline only. No paid agent run has been made yet.** The tests use the real tools, the real `LiveBackend` and the real command line, with a fake cloud and a scripted model.
+
+In a live agent run the model chooses which tool to call. The code decides what a call may do:
+
+- It starts the image Job first, and the audio Job once those images exist.
+- It sends only unfinished records to a Job, and refuses a second Job while one is active.
+- Before each submit it adds the GPU cost so far to the cost of a full 20-minute Job. If the sum is over the budget, the run stops. The budget is $2.00, or $1.00 with `--sample`, and it covers every process that continues the same run.
+- It limits a run to 6 Jobs. Each process may make 60 status checks, 80 model requests, 80 tool calls and use 400,000 tokens.
+- On an error, a limit, Ctrl+C or a closed terminal it cancels the Jobs that are still running.
+- The agent cannot end the run as complete while records are missing. The command also checks this itself, and compares the fingerprints of finished files.
+
+These limits are in `settings.json` under `agent_run`. The model is `zai-org/GLM-5.3-Flash`, with `nvidia/Nemotron-3.5-Super-VL` as the fallback. The budget covers GPU time only; model tokens are limited by count.
 
 A record is finished only when `image.png`, `audio.wav` and `done.json` are all present.
 
@@ -59,6 +75,8 @@ Object storage holds the full batch at `s3://<bucket>/capstone/cap-20261226-0711
 ### Interrupt and resume
 
 The runner cancelled the first image Job after 8 images, gave those 8 records their audio, and saved a SHA-256 fingerprint of every finished file. It then started new Jobs for the other 92 records only. The 8 finished records kept the same fingerprints, so `evidence/state.json` records `regenerated: []`.
+
+There is a gap of about 48 minutes between the end of the image resume Job (13:06 IST) and the start of the audio resume Job (13:54 IST). The laptop that ran the batch command was asleep from 13:02 to 13:54, according to its Windows event log. The image Job kept running in the cloud. When the laptop woke, the same process downloaded the images and started the audio Job. Its terminal log shows one process from start to end, with no restart and no manual step. This was not the planned interrupt described above.
 
 ### Cost report
 
@@ -206,7 +224,18 @@ export IAMS_ALLOW_LIVE=1
 .venv-linux/bin/python capstone/run.py --live --stage judge --run-id <run-id>
 ```
 
-The judge stage reads a full 100-record run. Each paid command asks for a typed confirmation. The runner stops a generate run at an estimated $2.00 of GPU cost, and the judge stage at $0.50.
+To let the agent drive the Jobs instead, use the agent stage. Continue an unfinished run with its ID:
+
+```bash
+.venv-linux/bin/python capstone/run.py --live --stage agent --sample --price-per-hour <USD/h>
+.venv-linux/bin/python capstone/run.py --live --stage agent --run-id agent-<date>-<time> --price-per-hour <USD/h>
+```
+
+Agent runs get their own `agent-...` ID and folders, and the command refuses any other run ID, so it cannot change the published run. `--budget-usd` sets a lower GPU budget.
+
+If the process is killed outright, or the computer sleeps or loses its connection, it cannot cancel a running Job. The 20-minute Job timeout is then the limit. A killed process also leaves `runs/<run-id>/agent.lock`; delete that file before you continue the run.
+
+The judge stage reads a full 100-record run. Each paid command asks for a typed confirmation. The generate stage stops at an estimated $2.00 of GPU cost, and the judge stage at $0.50.
 
 Compare with the human labels and run the gate, offline:
 
@@ -219,6 +248,7 @@ Compare with the human labels and run the gate, offline:
 
 - `run.py`: offline checks, simulation, live stages, evaluation and gate
 - `studio_agent.py`, `state.py`, `backend.py`: agent, saved state, MOCK and Nebius backends
+- `live_steps.py`: live steps shared by the batch command and the agent, and the agent's budget and poll limits
 - `zimage_worker.py`, `audio_worker.py`: the two GPU workers of this run
 - `worker.py`: the Sana and Kokoro worker of the previous run, kept for reference
 - `zimage_sample.py`: 3-image Z-Image trial

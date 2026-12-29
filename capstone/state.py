@@ -3,7 +3,12 @@
 from __future__ import annotations
 
 import json
+from datetime import UTC, datetime
 from pathlib import Path
+
+
+class RunStopped(RuntimeError):
+    """A hard limit was reached. The run must end and cancel its Jobs."""
 
 
 def write_json(path: Path, data: object) -> None:
@@ -39,10 +44,12 @@ class RunState:
     def save(self) -> None:
         write_json(self.path, self.data)
 
-    def add_job(self, job_id: str, record_ids: list[str], purpose: str) -> None:
-        self.data["jobs"].append(
-            {"job_id": job_id, "record_ids": record_ids, "purpose": purpose, "status": "submitted"}
-        )
+    def add_job(self, job_id: str, record_ids: list[str], purpose: str, stage: str | None = None) -> None:
+        job = {"job_id": job_id, "record_ids": record_ids, "purpose": purpose, "status": "submitted"}
+        if stage:
+            job["stage"] = stage
+            job["submitted_at"] = datetime.now(UTC).isoformat()
+        self.data["jobs"].append(job)
         self.save()
 
     def set_job_status(self, job_id: str, status: str) -> None:

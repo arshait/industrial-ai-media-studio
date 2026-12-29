@@ -14,6 +14,7 @@ from pydantic import BaseModel, model_validator
 from pydantic_ai import Agent, BinaryContent, RunUsage, UnexpectedModelBehavior
 
 JUDGE_MODEL = "nvidia/Nemotron-3.5-Super-VL"
+TOKEN_FACTORY_URL = "https://api.tokenfactory.nebius.com/v1/"
 # Published Token Factory prices read 23 Dec 2026: $0.30 / $0.90 per million input/output tokens.
 INPUT_PER_M = 0.30
 OUTPUT_PER_M = 0.90
@@ -49,7 +50,7 @@ def live_judge() -> Agent:
     model = OpenAIChatModel(
         model_name=JUDGE_MODEL,
         provider=OpenAIProvider(
-            base_url="https://api.tokenfactory.nebius.com/v1/",
+            base_url=TOKEN_FACTORY_URL,
             api_key=os.environ["NEBIUS_API_KEY"],
         ),
     )
